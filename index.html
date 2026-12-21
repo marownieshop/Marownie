@@ -5,9 +5,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>Marownie | Homemade Desserts, Bread & Sweet Buns</title>
-  <meta name="description" content="Discover homemade brownies, oreshki, tiramisu, bread and sweet buns from Marownie. Freshly prepared with care and quality ingredients.">
-  <link rel="canonical" href="https://shopmarownie.com/">
+  <title>Brownies | Marownie</title>
+  <meta name="description" content="Discover six delicious homemade Marownie brownies, freshly prepared to order.">
+  <link rel="canonical" href="https://shopmarownie.com/brownies.html">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -79,135 +79,36 @@
       font-weight: 600;
       letter-spacing: .09em;
       text-transform: uppercase;
+      transition: color .2s ease;
     }
 
     nav a:hover {
       color: var(--pink);
     }
 
-    /* Shopping cart navigation */
-
-    nav .cart-nav {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-    }
-
     .cart-count {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-width: 21px;
-      height: 21px;
-      padding: 0 6px;
+      min-width: 19px;
+      height: 19px;
+      margin-left: 4px;
+      padding: 0 5px;
       border-radius: 50%;
       background: var(--burgundy);
       color: white;
       font-size: 10px;
-      font-weight: 700;
       letter-spacing: 0;
     }
 
-    /* Decorative cocoa illustrations are hidden */
-
-    .botanical,
-    .cocoa-decoration {
-      display: none !important;
-    }
-
-    .botanical {
-      position: absolute;
-      width: 145px;
-      height: 190px;
-      opacity: .48;
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    .botanical.left {
-      left: 2%;
-      top: 50%;
-      transform: translateY(-50%) rotate(-8deg);
-    }
-
-    .botanical.right {
-      right: 2%;
-      top: 50%;
-      transform: translateY(-50%) scaleX(-1) rotate(-8deg);
-    }
-
-    .botanical svg {
-      width: 100%;
-      height: 100%;
-      overflow: visible;
-    }
-
-    .botanical .stem {
-      fill: none;
-      stroke: var(--cocoa);
-      stroke-width: 1.15;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-
-    .botanical .leaf {
-      fill: none;
-      stroke: var(--cocoa);
-      stroke-width: 1;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-
-    .botanical .vein {
-      fill: none;
-      stroke: var(--cocoa);
-      stroke-width: .65;
-      stroke-linecap: round;
-    }
-
-    .cocoa-decoration {
-      position: absolute;
-      width: 105px;
-      height: 125px;
-      opacity: .35;
-      pointer-events: none;
-    }
-
-    .cocoa-decoration.left {
-      left: 4%;
-      bottom: 12px;
-    }
-
-    .cocoa-decoration.right {
-      right: 4%;
-      bottom: 12px;
-      transform: scaleX(-1);
-    }
-
-    .cocoa-decoration svg {
-      width: 100%;
-      height: 100%;
-    }
-
-    .cocoa-decoration path {
-      fill: none;
-      stroke: var(--cocoa);
-      stroke-width: 1.05;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-
-    .cocoa-decoration line {
-      stroke: var(--cocoa);
-      stroke-width: .8;
-      fill: none;
-      stroke-linecap: round;
+    .cart-count[hidden] {
+      display: none;
     }
 
     .hero {
       position: relative;
       overflow: hidden;
-      padding: 85px 24px 90px;
+      padding: 75px 24px 80px;
       text-align: center;
       background:
         radial-gradient(ellipse at 8% 25%, rgba(141, 164, 119, .14), transparent 24%),
@@ -247,26 +148,7 @@
       font-size: 16px;
     }
 
-    .button {
-      display: inline-block;
-      margin-top: 28px;
-      padding: 13px 27px;
-      border: 1px solid var(--burgundy);
-      background: var(--burgundy);
-      color: white;
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: .1em;
-      text-align: center;
-      transition: .2s ease;
-    }
-
-    .button:hover {
-      background: transparent;
-      color: var(--burgundy);
-    }
-
-    .treats {
+    main {
       position: relative;
       overflow: hidden;
       padding: 75px 24px 85px;
@@ -282,9 +164,27 @@
     }
 
     .section-heading {
-      margin-bottom: 12px;
+      margin: 0 0 12px;
       text-align: center;
       font-size: clamp(30px, 4vw, 42px);
+    }
+
+    .botanical-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 13px;
+      margin: 22px auto;
+      color: var(--leaf);
+      font-size: 17px;
+    }
+
+    .botanical-divider::before,
+    .botanical-divider::after {
+      width: 48px;
+      height: 1px;
+      background: #C8CDBA;
+      content: "";
     }
 
     .section-intro {
@@ -295,14 +195,16 @@
       text-align: center;
     }
 
-    .treat-grid {
+    .brownie-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 24px;
     }
 
-    .treat-card {
+    .brownie-card {
       position: relative;
+      display: flex;
+      flex-direction: column;
       overflow: hidden;
       border: 1px solid var(--line);
       background: var(--paper);
@@ -310,80 +212,165 @@
       transition: border-color .25s ease, transform .25s ease;
     }
 
-    .treat-card:hover {
+    .brownie-card:hover {
       border-color: #C9B59E;
       transform: translateY(-3px);
     }
 
-    .treat-content {
+    .brownie-hover {
+      position: relative;
+      width: 100%;
+      height: 300px;
+      overflow: hidden;
+      background: #FFFFFF;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .brownie-hover img {
+      position: absolute;
+      inset: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center;
+      padding: 0;
+      margin: 0;
+      border: 0;
+      background: #FFFFFF;
+      mix-blend-mode: normal;
+      opacity: 0;
+      transition: opacity .4s ease;
+    }
+
+    .brownie-hover img:first-child {
+      opacity: 1;
+    }
+
+    .brownie-hover:not(.is-tapped):hover img:first-child {
+      opacity: 0;
+    }
+
+    .brownie-hover:not(.is-tapped):hover img:nth-child(2) {
+      opacity: 1;
+    }
+
+    .brownie-hover.is-tapped img {
+      opacity: 0;
+    }
+
+    .brownie-hover.is-tapped img.is-active {
+      opacity: 1;
+    }
+
+    .brownie-hover:focus-visible {
+      outline: 2px solid var(--burgundy);
+      outline-offset: -3px;
+    }
+
+    .card-content {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
       padding: 25px 22px 30px;
     }
 
-    .treat-content h3 {
+    .brownie-card h2 {
       margin: 0 0 10px;
       font-size: 27px;
     }
 
-    .treat-content p {
-      min-height: 48px;
+    .description {
+      flex-grow: 1;
+      min-height: 76px;
       margin: 0;
       color: var(--muted);
       font-size: 13px;
     }
 
-    .small-link {
+    .price {
+      margin: 15px 0 4px;
+      color: var(--burgundy);
+      font-size: 20px;
+      font-weight: 500;
+    }
+
+    .button {
       display: inline-block;
+      align-self: center;
       margin-top: 18px;
+      padding: 13px 27px;
+      border: 1px solid var(--burgundy);
+      background: var(--burgundy);
+      color: white;
+      font-family: "DM Sans", sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .1em;
+      text-align: center;
+      transition: .2s ease;
+    }
+
+    .button:hover {
+      background: transparent;
+      color: var(--burgundy);
+    }
+
+    .cart-add {
+      cursor: pointer;
+    }
+
+    .whatsapp-order {
+      margin-top: 10px;
+      background: transparent;
+      color: var(--burgundy);
+    }
+
+    .whatsapp-order:hover {
+      background: var(--burgundy);
+      color: white;
+    }
+
+    .allergen-preview {
+      max-width: 850px;
+      margin: 55px auto 0;
+      padding: 28px;
+      border: 1px solid var(--line);
+      background: var(--cream);
+      text-align: center;
+    }
+
+    .allergen-preview h2 {
+      margin: 0 0 14px;
+      font-size: 27px;
+    }
+
+    .allergen-preview p {
+      margin: 9px 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .allergen-preview a {
+      display: inline-block;
+      margin-top: 12px;
       color: var(--leaf);
       font-size: 11px;
       font-weight: 700;
       letter-spacing: .1em;
+      text-decoration: none;
     }
 
-    .small-link:hover {
+    .allergen-preview a:hover {
       color: var(--pink);
     }
 
-    /* Bread & Sweet Buns card spans the full grid width */
-
-    .treat-grid .treat-card:last-child {
-      grid-column: 1 / -1;
-    }
-
-    .treat-grid .treat-card:last-child .treat-content {
-      padding: 30px 22px 34px;
-    }
-
-    .treat-grid .treat-card:last-child .treat-content p {
-      min-height: auto;
-    }
-
-    .story {
-      position: relative;
-      overflow: hidden;
-      padding: 80px 24px;
-      text-align: center;
-      background:
-        radial-gradient(ellipse at 5% 50%, rgba(141, 164, 119, .14), transparent 23%),
-        radial-gradient(ellipse at 95% 50%, rgba(101, 67, 50, .10), transparent 23%),
-        var(--cream);
-    }
-
-    .story-inner {
-      position: relative;
-      z-index: 1;
-      max-width: 680px;
-      margin: 0 auto;
-    }
-
-    .story h2 {
-      margin: 14px 0;
-      font-size: clamp(30px, 4vw, 42px);
-    }
-
-    .story p {
+    .fresh-note {
+      margin: 38px auto 0;
       color: var(--muted);
-      font-size: 14px;
+      text-align: center;
+      font-size: 13px;
     }
 
     .order-section {
@@ -402,6 +389,10 @@
       z-index: 1;
     }
 
+    .order-section .eyebrow {
+      color: #647653;
+    }
+
     .order-section h2 {
       margin: 12px 0;
       font-size: clamp(30px, 4vw, 42px);
@@ -414,8 +405,8 @@
       font-size: 14px;
     }
 
-    .order-section .eyebrow {
-      color: #647653;
+    .order-section .button {
+      margin-top: 28px;
     }
 
     footer {
@@ -440,37 +431,9 @@
       margin: 5px;
     }
 
-    /* Delicate decorative divider */
-
-    .botanical-divider {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 13px;
-      margin: 22px auto;
-      color: var(--leaf);
-      font-size: 17px;
-    }
-
-    .botanical-divider::before,
-    .botanical-divider::after {
-      width: 48px;
-      height: 1px;
-      background: #C8CDBA;
-      content: "";
-    }
-
     @media (max-width: 900px) {
-      .botanical {
-        width: 95px;
-        height: 140px;
-        opacity: .28;
-      }
-
-      .cocoa-decoration {
-        width: 75px;
-        height: 95px;
-        opacity: .25;
+      .brownie-hover {
+        height: 280px;
       }
     }
 
@@ -483,39 +446,33 @@
         padding: 60px 20px 65px;
       }
 
-      .botanical {
-        width: 65px;
-        height: 100px;
-        opacity: .18;
-      }
-
-      .botanical.left {
-        left: -10px;
-      }
-
-      .botanical.right {
-        right: -10px;
-      }
-
-      .cocoa-decoration {
-        display: none;
-      }
-
-      .treats {
+      main {
         padding: 55px 18px 60px;
       }
 
-      .treat-grid {
+      .brownie-grid {
         grid-template-columns: 1fr;
         gap: 18px;
       }
 
-      .treat-grid .treat-card:last-child {
-        grid-column: auto;
+      .brownie-hover {
+        height: 260px;
       }
 
-      .story {
-        padding: 60px 22px;
+      .description {
+        min-height: auto;
+      }
+
+      .card-content {
+        padding: 25px 20px 30px;
+      }
+
+      .allergen-preview {
+        padding: 22px 18px;
+      }
+
+      .order-section {
+        padding: 55px 20px 65px;
       }
     }
 
@@ -524,8 +481,9 @@
         scroll-behavior: auto;
       }
 
-      .treat-card,
-      .button {
+      .brownie-card,
+      .button,
+      .brownie-hover img {
         transition: none;
       }
     }
@@ -542,388 +500,357 @@
 
   <nav>
     <a href="index.html">Home</a>
-    <a href="#treats">Our Treats</a>
-    <a href="#story">Our Story</a>
+    <a href="index.html#treats">Our Treats</a>
+    <a href="index.html#story">Our Story</a>
     <a href="delivery.html">Delivery &amp; Pickup</a>
     <a href="payment.html">Payment</a>
-    <a href="#order">Order</a>
-
-    <!-- Shopping cart -->
-    <a href="cart.html" class="cart-nav" aria-label="Shopping cart">
-      Cart
-      <span class="cart-count" data-cart-count>0</span>
-    </a>
+    <a href="index.html#order">Order</a>
+    <a href="cart.html">Cart <span class="cart-count" data-cart-count hidden>0</span></a>
   </nav>
 
   <section class="hero">
-
-    <div class="botanical left" aria-hidden="true">
-      <svg viewBox="0 0 150 200">
-        <g fill="none" stroke="#805B43" stroke-linecap="round" stroke-linejoin="round">
-          <path stroke-width="1.05" d="M23 190 C43 158 59 130 77 101 C95 71 111 43 128 12"/>
-          <path stroke-width=".8" d="M46 154 C34 137 25 120 19 102"/>
-          <path stroke-width=".8" d="M65 121 C84 111 103 96 121 77"/>
-          <path stroke-width=".8" d="M91 78 C78 62 70 47 67 30"/>
-          <path stroke-width=".85" d="M67 30 C48 13 48 1 63 5 C79 10 80 23 67 30Z"/>
-          <path stroke-width=".55" d="M67 30 Q67 15 63 5"/>
-          <path stroke-width=".5" d="M67 30 Q57 17 53 10"/>
-          <path stroke-width=".85" d="M19 102 C1 84 3 66 18 69 C34 73 34 91 19 102Z"/>
-          <path stroke-width=".55" d="M19 102 Q19 84 18 69"/>
-          <path stroke-width=".5" d="M19 102 Q10 86 7 77"/>
-          <path stroke-width=".85" d="M121 77 C140 58 146 43 132 43 C116 44 110 62 121 77Z"/>
-          <path stroke-width=".55" d="M121 77 Q128 58 132 43"/>
-          <path stroke-width=".5" d="M121 77 Q134 59 141 53"/>
-          <path stroke-width="1.05" d="M66 166 C49 154 43 135 48 116 C53 93 70 72 91 68 C111 64 129 80 132 101 C136 124 122 149 103 164 C90 174 77 174 66 166Z"/>
-          <path stroke-width=".8" d="M66 166 C68 132 57 119 48 116"/>
-          <path stroke-width=".8" d="M73 170 C81 130 69 94 62 82"/>
-          <path stroke-width=".8" d="M82 172 C93 132 84 91 81 72"/>
-          <path stroke-width=".8" d="M92 170 C107 132 99 91 98 68"/>
-          <path stroke-width=".8" d="M102 164 C120 134 126 113 132 101"/>
-          <path stroke-width=".5" d="M51 119 Q58 123 61 132"/>
-          <path stroke-width=".5" d="M50 132 Q57 136 62 145"/>
-          <path stroke-width=".5" d="M57 148 Q64 152 69 159"/>
-          <path stroke-width=".5" d="M119 91 Q126 98 128 107"/>
-          <path stroke-width=".5" d="M115 108 Q123 114 125 123"/>
-          <path stroke-width=".5" d="M108 128 Q115 134 117 142"/>
-          <path stroke-width=".85" d="M25 181 C21 175 25 168 32 168 C39 169 42 175 37 181 C34 185 28 185 25 181Z"/>
-          <path stroke-width=".55" d="M26 181 Q31 174 37 170"/>
-          <path stroke-width=".85" d="M43 192 C39 187 42 180 49 180 C56 180 59 186 54 192 C51 196 46 196 43 192Z"/>
-          <path stroke-width=".55" d="M44 192 Q49 185 55 182"/>
-        </g>
-      </svg>
-    </div>
-
-    <div class="botanical right" aria-hidden="true">
-      <svg viewBox="0 0 150 200">
-        <g fill="none" stroke="#805B43" stroke-linecap="round" stroke-linejoin="round">
-          <path stroke-width="1.05" d="M23 190 C43 158 59 130 77 101 C95 71 111 43 128 12"/>
-          <path stroke-width=".8" d="M46 154 C34 137 25 120 19 102"/>
-          <path stroke-width=".8" d="M65 121 C84 111 103 96 121 77"/>
-          <path stroke-width=".8" d="M91 78 C78 62 70 47 67 30"/>
-          <path stroke-width=".85" d="M67 30 C48 13 48 1 63 5 C79 10 80 23 67 30Z"/>
-          <path stroke-width=".55" d="M67 30 Q67 15 63 5"/>
-          <path stroke-width=".5" d="M67 30 Q57 17 53 10"/>
-          <path stroke-width=".85" d="M19 102 C1 84 3 66 18 69 C34 73 34 91 19 102Z"/>
-          <path stroke-width=".55" d="M19 102 Q19 84 18 69"/>
-          <path stroke-width=".5" d="M19 102 Q10 86 7 77"/>
-          <path stroke-width=".85" d="M121 77 C140 58 146 43 132 43 C116 44 110 62 121 77Z"/>
-          <path stroke-width=".55" d="M121 77 Q128 58 132 43"/>
-          <path stroke-width=".5" d="M121 77 Q134 59 141 53"/>
-          <path stroke-width="1.05" d="M66 166 C49 154 43 135 48 116 C53 93 70 72 91 68 C111 64 129 80 132 101 C136 124 122 149 103 164 C90 174 77 174 66 166Z"/>
-          <path stroke-width=".8" d="M66 166 C68 132 57 119 48 116"/>
-          <path stroke-width=".8" d="M73 170 C81 130 69 94 62 82"/>
-          <path stroke-width=".8" d="M82 172 C93 132 84 91 81 72"/>
-          <path stroke-width=".8" d="M92 170 C107 132 99 91 98 68"/>
-          <path stroke-width=".8" d="M102 164 C120 134 126 113 132 101"/>
-          <path stroke-width=".5" d="M51 119 Q58 123 61 132"/>
-          <path stroke-width=".5" d="M50 132 Q57 136 62 145"/>
-          <path stroke-width=".5" d="M57 148 Q64 152 69 159"/>
-          <path stroke-width=".5" d="M119 91 Q126 98 128 107"/>
-          <path stroke-width=".5" d="M115 108 Q123 114 125 123"/>
-          <path stroke-width=".5" d="M108 128 Q115 134 117 142"/>
-          <path stroke-width=".85" d="M25 181 C21 175 25 168 32 168 C39 169 42 175 37 181 C34 185 28 185 25 181Z"/>
-          <path stroke-width=".55" d="M26 181 Q31 174 37 170"/>
-          <path stroke-width=".85" d="M43 192 C39 187 42 180 49 180 C56 180 59 186 54 192 C51 196 46 196 43 192Z"/>
-          <path stroke-width=".55" d="M44 192 Q49 185 55 182"/>
-        </g>
-      </svg>
-    </div>
-
     <div class="content">
-      <div class="eyebrow">Homemade with Care</div>
-      <h1>A Little Sweetness,<br>Made at Home.</h1>
+      <div class="eyebrow">Homemade in Small Batches</div>
+      <h1>Our Brownies</h1>
       <p>
-        Thoughtfully prepared homemade desserts, fresh bread and sweet buns,
-        made in small batches with care and quality ingredients.
+        Rich chocolate, delicious flavors, and a soft,
+        fudgy texture. Freshly prepared for your order.
       </p>
-      <a class="button" href="#treats">EXPLORE OUR TREATS</a>
     </div>
-
-    <div class="cocoa-decoration left" aria-hidden="true">
-      <svg viewBox="0 0 110 130">
-        <g fill="none" stroke="#805B43" stroke-linecap="round" stroke-linejoin="round">
-          <path stroke-width="1.05" d="M48 116 C28 106 17 86 19 65 C21 42 37 18 57 12 C77 6 96 25 96 49 C97 75 79 103 59 114 C55 117 51 117 48 116Z"/>
-          <path stroke-width=".8" d="M48 116 Q42 72 57 12"/>
-          <path stroke-width=".8" d="M48 116 Q30 78 19 65"/>
-          <path stroke-width=".8" d="M48 116 Q36 65 37 27"/>
-          <path stroke-width=".8" d="M52 116 Q57 67 57 12"/>
-          <path stroke-width=".8" d="M57 114 Q76 67 57 12"/>
-          <path stroke-width=".8" d="M59 114 Q91 80 96 49"/>
-          <path stroke-width=".5" d="M22 61 Q29 65 33 74"/>
-          <path stroke-width=".5" d="M23 76 Q31 80 35 90"/>
-          <path stroke-width=".5" d="M29 91 Q37 96 41 105"/>
-          <path stroke-width=".5" d="M83 30 Q90 38 91 47"/>
-          <path stroke-width=".5" d="M80 48 Q88 56 89 66"/>
-          <path stroke-width=".5" d="M72 70 Q81 78 83 88"/>
-        </g>
-      </svg>
-    </div>
-
-    <div class="cocoa-decoration right" aria-hidden="true">
-      <svg viewBox="0 0 110 130">
-        <g fill="none" stroke="#805B43" stroke-linecap="round" stroke-linejoin="round">
-          <path stroke-width="1.05" d="M48 116 C28 106 17 86 19 65 C21 42 37 18 57 12 C77 6 96 25 96 49 C97 75 79 103 59 114 C55 117 51 117 48 116Z"/>
-          <path stroke-width=".8" d="M48 116 Q42 72 57 12"/>
-          <path stroke-width=".8" d="M48 116 Q30 78 19 65"/>
-          <path stroke-width=".8" d="M48 116 Q36 65 37 27"/>
-          <path stroke-width=".8" d="M52 116 Q57 67 57 12"/>
-          <path stroke-width=".8" d="M57 114 Q76 67 57 12"/>
-          <path stroke-width=".8" d="M59 114 Q91 80 96 49"/>
-          <path stroke-width=".5" d="M22 61 Q29 65 33 74"/>
-          <path stroke-width=".5" d="M23 76 Q31 80 35 90"/>
-          <path stroke-width=".5" d="M29 91 Q37 96 41 105"/>
-          <path stroke-width=".5" d="M83 30 Q90 38 91 47"/>
-          <path stroke-width=".5" d="M80 48 Q88 56 89 66"/>
-          <path stroke-width=".5" d="M72 70 Q81 78 83 88"/>
-        </g>
-      </svg>
-    </div>
-
   </section>
 
-  <section class="treats" id="treats">
+  <main>
     <div class="section-inner">
 
-      <h2 class="section-heading">Our Treats</h2>
+      <h2 class="section-heading">Our Brownie Selection</h2>
 
       <div class="botanical-divider" aria-hidden="true">❧</div>
 
       <p class="section-intro">
-        Discover something delicious for every sweet moment.
-        Choose your favorite and explore our menu.
+        Discover your favorite brownie. Add your selection to the cart
+        or order directly through WhatsApp.
       </p>
 
-      <div class="treat-grid">
+      <div class="brownie-grid">
 
-        <article class="treat-card">
-          <div class="treat-content">
-            <h3>Brownies</h3>
-            <p>Rich chocolate brownies with delicious flavors and a fudgy texture.</p>
-            <a class="small-link" href="brownies.html">EXPLORE BROWNIES →</a>
+        <!-- Classic Brownie -->
+
+        <article class="brownie-card">
+          <div class="brownie-hover">
+            <img src="classic-brownie.jpg" alt="Classic Brownie">
+            <img src="classic-brownie-box.jpg" alt="Classic Brownie in a box">
+          </div>
+
+          <div class="card-content">
+            <h2>Classic Brownie</h2>
+            <p class="description">
+              A rich chocolate brownie with a soft, fudgy
+              texture and deep cocoa flavor.
+            </p>
+            <div class="price">$6</div>
+
+            <button class="button cart-add" type="button"
+              data-cart-add
+              data-product-id="classic-brownie"
+              data-product-name="Classic Brownie"
+              data-product-price="6"
+              data-product-image="classic-brownie.jpg">
+              ADD TO CART
+            </button>
+
+            <a class="button whatsapp-order"
+               href="https://wa.me/13478881927?text=Hello%20Marownie!%20I%27d%20like%20to%20order%20a%20Classic%20Brownie."
+               target="_blank" rel="noopener noreferrer">
+              ORDER ON WHATSAPP
+            </a>
           </div>
         </article>
 
-        <article class="treat-card">
-          <div class="treat-content">
-            <h3>Oreshki</h3>
-            <p>Delicate filled cookies with creamy, delicious centers.</p>
-            <a class="small-link" href="oreshki.html">EXPLORE ORESHKI →</a>
+        <!-- Cranberry Brownie -->
+
+        <article class="brownie-card">
+          <div class="brownie-hover">
+            <img src="cranberry-brownie.jpg" alt="Cranberry Brownie">
+            <img src="cranberry-brownie-box.jpg" alt="Cranberry Brownie in a box">
+          </div>
+
+          <div class="card-content">
+            <h2>Cranberry Brownie</h2>
+            <p class="description">
+              Rich chocolate brownie with cranberries
+              for a delicious sweet-and-tart contrast.
+            </p>
+            <div class="price">$6</div>
+
+            <button class="button cart-add" type="button"
+              data-cart-add
+              data-product-id="cranberry-brownie"
+              data-product-name="Cranberry Brownie"
+              data-product-price="6"
+              data-product-image="cranberry-brownie.jpg">
+              ADD TO CART
+            </button>
+
+            <a class="button whatsapp-order"
+               href="https://wa.me/13478881927?text=Hello%20Marownie!%20I%27d%20like%20to%20order%20a%20Cranberry%20Brownie."
+               target="_blank" rel="noopener noreferrer">
+              ORDER ON WHATSAPP
+            </a>
           </div>
         </article>
 
-        <article class="treat-card">
-          <div class="treat-content">
-            <h3>Tiramisu</h3>
-            <p>Creamy homemade tiramisu prepared for your sweet moments.</p>
-            <a class="small-link" href="tiramisu.html">EXPLORE TIRAMISU →</a>
+        <!-- Brownie Cookies -->
+
+        <article class="brownie-card">
+          <div class="brownie-hover">
+            <img src="fudgy-brownie-cookie.jpg" alt="Fudgy Brownie Cookie">
+            <img src="brownie-cookies-box.jpg" alt="Brownie Cookies in a box">
+          </div>
+
+          <div class="card-content">
+            <h2>Brownie Cookies</h2>
+            <p class="description">
+              Rich, chocolatey cookies with the soft,
+              fudgy flavor of a classic brownie.
+            </p>
+            <div class="price">$6</div>
+
+            <button class="button cart-add" type="button"
+              data-cart-add
+              data-product-id="brownie-cookies"
+              data-product-name="Brownie Cookies"
+              data-product-price="6"
+              data-product-image="fudgy-brownie-cookie.jpg">
+              ADD TO CART
+            </button>
+
+            <a class="button whatsapp-order"
+               href="https://wa.me/13478881927?text=Hello%20Marownie!%20I%27d%20like%20to%20order%20Brownie%20Cookies."
+               target="_blank" rel="noopener noreferrer">
+              ORDER ON WHATSAPP
+            </a>
           </div>
         </article>
 
-        <article class="treat-card">
-          <div class="treat-content">
-            <h3>Bird's Milk</h3>
-            <p>A delicate dessert with a soft, airy texture.</p>
-            <a class="small-link" href="ptichye-moloko.html">EXPLORE BIRD'S MILK →</a>
+        <!-- Pecan Chocolate Brownie -->
+
+        <article class="brownie-card">
+          <div class="brownie-hover">
+            <img src="pecan-chocolate-brownie.jpg" alt="Pecan Chocolate Brownie">
+            <img src="pecan-chocolate-brownie-box.jpg" alt="Pecan Chocolate Brownie in a box">
+          </div>
+
+          <div class="card-content">
+            <h2>Pecan Chocolate Brownie</h2>
+            <p class="description">
+              A rich chocolate brownie topped with
+              crunchy pecans for a delicious nutty finish.
+            </p>
+            <div class="price">$6</div>
+
+            <button class="button cart-add" type="button"
+              data-cart-add
+              data-product-id="pecan-chocolate-brownie"
+              data-product-name="Pecan Chocolate Brownie"
+              data-product-price="6"
+              data-product-image="pecan-chocolate-brownie.jpg">
+              ADD TO CART
+            </button>
+
+            <a class="button whatsapp-order"
+               href="https://wa.me/13478881927?text=Hello%20Marownie!%20I%27d%20like%20to%20order%20a%20Pecan%20Chocolate%20Brownie."
+               target="_blank" rel="noopener noreferrer">
+              ORDER ON WHATSAPP
+            </a>
           </div>
         </article>
 
-        <article class="treat-card">
-          <div class="treat-content">
-            <h3>Homemade Bread &amp; Sweet Buns</h3>
-            <p>Freshly baked homemade bread and soft, delicious sweet buns.</p>
-            <a class="small-link" href="bread.html">EXPLORE BREAD &amp; BUNS →</a>
+        <!-- Caramel & Peanut Brownie -->
+
+        <article class="brownie-card">
+          <div class="brownie-hover">
+            <img src="caramel-peanut-brownie.jpg" alt="Caramel and Peanut Brownie">
+            <img src="caramel-peanut-brownie-closeup.jpg" alt="Caramel and Peanut Brownie in a box">
+          </div>
+
+          <div class="card-content">
+            <h2>Caramel &amp; Peanut Brownie</h2>
+            <p class="description">
+              A fudgy chocolate brownie with buttery
+              caramel and crunchy peanuts.
+            </p>
+            <div class="price">$7</div>
+
+            <button class="button cart-add" type="button"
+              data-cart-add
+              data-product-id="caramel-peanut-brownie"
+              data-product-name="Caramel & Peanut Brownie"
+              data-product-price="7"
+              data-product-image="caramel-peanut-brownie.jpg">
+              ADD TO CART
+            </button>
+
+            <a class="button whatsapp-order"
+               href="https://wa.me/13478881927?text=Hello%20Marownie!%20I%27d%20like%20to%20order%20a%20Caramel%20and%20Peanut%20Brownie."
+               target="_blank" rel="noopener noreferrer">
+              ORDER ON WHATSAPP
+            </a>
+          </div>
+        </article>
+
+        <!-- Chocolate Brownie with Vanilla Soufflé -->
+
+        <article class="brownie-card">
+          <div class="brownie-hover">
+            <img src="chocolate-brownie-vanilla-souffle.jpeg" alt="Chocolate Brownie with Vanilla Soufflé">
+            <img src="chocolate-brownie-vanilla-souffle%20box.jpeg" alt="Chocolate Brownie with Vanilla Soufflé in a box">
+          </div>
+
+          <div class="card-content">
+            <h2>Chocolate Brownie with Vanilla Soufflé</h2>
+            <p class="description">
+              A rich, fudgy chocolate brownie topped with
+              a light and delicate vanilla soufflé layer,
+              finished with a smooth chocolate glaze.
+            </p>
+            <div class="price">$7</div>
+
+            <button class="button cart-add" type="button"
+              data-cart-add
+              data-product-id="vanilla-souffle-brownie"
+              data-product-name="Chocolate Brownie with Vanilla Soufflé"
+              data-product-price="7"
+              data-product-image="chocolate-brownie-vanilla-souffle.jpeg">
+              ADD TO CART
+            </button>
+
+            <a class="button whatsapp-order"
+               href="https://wa.me/13478881927?text=Hello%20Marownie!%20I%27d%20like%20to%20order%20a%20Chocolate%20Brownie%20with%20Vanilla%20Souffle."
+               target="_blank" rel="noopener noreferrer">
+              ORDER ON WHATSAPP
+            </a>
           </div>
         </article>
 
       </div>
-    </div>
-  </section>
 
-  <section class="story" id="story">
+      <div class="allergen-preview">
+        <h2>Allergen Information</h2>
 
-    <div class="botanical left" aria-hidden="true">
-      <svg viewBox="0 0 150 200">
-        <g fill="none" stroke="#805B43" stroke-linecap="round" stroke-linejoin="round">
-          <path stroke-width="1.05" d="M23 190 C43 158 59 130 77 101 C95 71 111 43 128 12"/>
-          <path stroke-width=".8" d="M46 154 C34 137 25 120 19 102"/>
-          <path stroke-width=".8" d="M65 121 C84 111 103 96 121 77"/>
-          <path stroke-width=".8" d="M91 78 C78 62 70 47 67 30"/>
-          <path stroke-width=".85" d="M67 30 C48 13 48 1 63 5 C79 10 80 23 67 30Z"/>
-          <path stroke-width=".55" d="M67 30 Q67 15 63 5"/>
-          <path stroke-width=".5" d="M67 30 Q57 17 53 10"/>
-          <path stroke-width=".85" d="M19 102 C1 84 3 66 18 69 C34 73 34 91 19 102Z"/>
-          <path stroke-width=".55" d="M19 102 Q19 84 18 69"/>
-          <path stroke-width=".5" d="M19 102 Q10 86 7 77"/>
-          <path stroke-width=".85" d="M121 77 C140 58 146 43 132 43 C116 44 110 62 121 77Z"/>
-          <path stroke-width=".55" d="M121 77 Q128 58 132 43"/>
-          <path stroke-width=".5" d="M121 77 Q134 59 141 53"/>
-          <path stroke-width="1.05" d="M66 166 C49 154 43 135 48 116 C53 93 70 72 91 68 C111 64 129 80 132 101 C136 124 122 149 103 164 C90 174 77 174 66 166Z"/>
-          <path stroke-width=".8" d="M66 166 C68 132 57 119 48 116"/>
-          <path stroke-width=".8" d="M73 170 C81 130 69 94 62 82"/>
-          <path stroke-width=".8" d="M82 172 C93 132 84 91 81 72"/>
-          <path stroke-width=".8" d="M92 170 C107 132 99 91 98 68"/>
-          <path stroke-width=".8" d="M102 164 C120 134 126 113 132 101"/>
-          <path stroke-width=".5" d="M51 119 Q58 123 61 132"/>
-          <path stroke-width=".5" d="M50 132 Q57 136 62 145"/>
-          <path stroke-width=".5" d="M57 148 Q64 152 69 159"/>
-          <path stroke-width=".5" d="M119 91 Q126 98 128 107"/>
-          <path stroke-width=".5" d="M115 108 Q123 114 125 123"/>
-          <path stroke-width=".5" d="M108 128 Q115 134 117 142"/>
-          <path stroke-width=".85" d="M25 181 C21 175 25 168 32 168 C39 169 42 175 37 181 C34 185 28 185 25 181Z"/>
-          <path stroke-width=".55" d="M26 181 Q31 174 37 170"/>
-          <path stroke-width=".85" d="M43 192 C39 187 42 180 49 180 C56 180 59 186 54 192 C51 196 46 196 43 192Z"/>
-          <path stroke-width=".55" d="M44 192 Q49 185 55 182"/>
-        </g>
-      </svg>
-    </div>
+        <p>
+          <strong>Our brownie recipes may contain:</strong>
+          Eggs, Milk, Wheat and Soy.
+        </p>
 
-    <div class="botanical right" aria-hidden="true">
-      <svg viewBox="0 0 150 200">
-        <g fill="none" stroke="#805B43" stroke-linecap="round" stroke-linejoin="round">
-          <path stroke-width="1.05" d="M23 190 C43 158 59 130 77 101 C95 71 111 43 128 12"/>
-          <path stroke-width=".8" d="M46 154 C34 137 25 120 19 102"/>
-          <path stroke-width=".8" d="M65 121 C84 111 103 96 121 77"/>
-          <path stroke-width=".8" d="M91 78 C78 62 70 47 67 30"/>
-          <path stroke-width=".85" d="M67 30 C48 13 48 1 63 5 C79 10 80 23 67 30Z"/>
-          <path stroke-width=".55" d="M67 30 Q67 15 63 5"/>
-          <path stroke-width=".5" d="M67 30 Q57 17 53 10"/>
-          <path stroke-width=".85" d="M19 102 C1 84 3 66 18 69 C34 73 34 91 19 102Z"/>
-          <path stroke-width=".55" d="M19 102 Q19 84 18 69"/>
-          <path stroke-width=".5" d="M19 102 Q10 86 7 77"/>
-          <path stroke-width=".85" d="M121 77 C140 58 146 43 132 43 C116 44 110 62 121 77Z"/>
-          <path stroke-width=".55" d="M121 77 Q128 58 132 43"/>
-          <path stroke-width=".5" d="M121 77 Q134 59 141 53"/>
-          <path stroke-width="1.05" d="M66 166 C49 154 43 135 48 116 C53 93 70 72 91 68 C111 64 129 80 132 101 C136 124 122 149 103 164 C90 174 77 174 66 166Z"/>
-          <path stroke-width=".8" d="M66 166 C68 132 57 119 48 116"/>
-          <path stroke-width=".8" d="M73 170 C81 130 69 94 62 82"/>
-          <path stroke-width=".8" d="M82 172 C93 132 84 91 81 72"/>
-          <path stroke-width=".8" d="M92 170 C107 132 99 91 98 68"/>
-          <path stroke-width=".8" d="M102 164 C120 134 126 113 132 101"/>
-          <path stroke-width=".5" d="M51 119 Q58 123 61 132"/>
-          <path stroke-width=".5" d="M50 132 Q57 136 62 145"/>
-          <path stroke-width=".5" d="M57 148 Q64 152 69 159"/>
-          <path stroke-width=".5" d="M119 91 Q126 98 128 107"/>
-          <path stroke-width=".5" d="M115 108 Q123 114 125 123"/>
-          <path stroke-width=".5" d="M108 128 Q115 134 117 142"/>
-          <path stroke-width=".85" d="M25 181 C21 175 25 168 32 168 C39 169 42 175 37 181 C34 185 28 185 25 181Z"/>
-          <path stroke-width=".55" d="M26 181 Q31 174 37 170"/>
-          <path stroke-width=".85" d="M43 192 C39 187 42 180 49 180 C56 180 59 186 54 192 C51 196 46 196 43 192Z"/>
-          <path stroke-width=".55" d="M44 192 Q49 185 55 182"/>
-        </g>
-      </svg>
-    </div>
+        <p>
+          <strong>Additional allergens by flavor:</strong>
+          Peanuts in Caramel &amp; Peanut Brownie.
+          Pecans (Tree Nuts) in Pecan Chocolate Brownie.
+        </p>
 
-    <div class="story-inner">
-      <div class="eyebrow">A Little About Us</div>
-      <h2>Made with Care, Shared with Love.</h2>
-      <div class="botanical-divider" aria-hidden="true">❧</div>
-      <p>
-        At Marownie, we believe that the sweetest moments
-        are often the simplest ones. Each dessert is prepared
-        with care, attention to detail, and a love for homemade treats.
+        <p>
+          Please inform us of any food allergies
+          before placing your order.
+        </p>
+
+        <a href="food-safety.html">
+          VIEW FOOD SAFETY &amp; ALLERGEN INFORMATION
+        </a>
+      </div>
+
+      <p class="fresh-note">
+        All brownies are freshly prepared for your order.
+        Please message us to confirm availability and pickup details.
       </p>
+
     </div>
-  </section>
+  </main>
 
-  <section class="order-section" id="order">
-
-    <div class="botanical left" aria-hidden="true">
-      <svg viewBox="0 0 150 200">
-        <g fill="none" stroke="#805B43" stroke-linecap="round" stroke-linejoin="round">
-          <path stroke-width="1.05" d="M23 190 C43 158 59 130 77 101 C95 71 111 43 128 12"/>
-          <path stroke-width=".8" d="M46 154 C34 137 25 120 19 102"/>
-          <path stroke-width=".8" d="M65 121 C84 111 103 96 121 77"/>
-          <path stroke-width=".8" d="M91 78 C78 62 70 47 67 30"/>
-          <path stroke-width=".85" d="M67 30 C48 13 48 1 63 5 C79 10 80 23 67 30Z"/>
-          <path stroke-width=".55" d="M67 30 Q67 15 63 5"/>
-          <path stroke-width=".5" d="M67 30 Q57 17 53 10"/>
-          <path stroke-width=".85" d="M19 102 C1 84 3 66 18 69 C34 73 34 91 19 102Z"/>
-          <path stroke-width=".55" d="M19 102 Q19 84 18 69"/>
-          <path stroke-width=".5" d="M19 102 Q10 86 7 77"/>
-          <path stroke-width=".85" d="M121 77 C140 58 146 43 132 43 C116 44 110 62 121 77Z"/>
-          <path stroke-width=".55" d="M121 77 Q128 58 132 43"/>
-          <path stroke-width=".5" d="M121 77 Q134 59 141 53"/>
-          <path stroke-width="1.05" d="M66 166 C49 154 43 135 48 116 C53 93 70 72 91 68 C111 64 129 80 132 101 C136 124 122 149 103 164 C90 174 77 174 66 166Z"/>
-          <path stroke-width=".8" d="M66 166 C68 132 57 119 48 116"/>
-          <path stroke-width=".8" d="M73 170 C81 130 69 94 62 82"/>
-          <path stroke-width=".8" d="M82 172 C93 132 84 91 81 72"/>
-          <path stroke-width=".8" d="M92 170 C107 132 99 91 98 68"/>
-          <path stroke-width=".8" d="M102 164 C120 134 126 113 132 101"/>
-          <path stroke-width=".5" d="M51 119 Q58 123 61 132"/>
-          <path stroke-width=".5" d="M50 132 Q57 136 62 145"/>
-          <path stroke-width=".5" d="M57 148 Q64 152 69 159"/>
-          <path stroke-width=".5" d="M119 91 Q126 98 128 107"/>
-          <path stroke-width=".5" d="M115 108 Q123 114 125 123"/>
-          <path stroke-width=".5" d="M108 128 Q115 134 117 142"/>
-          <path stroke-width=".85" d="M25 181 C21 175 25 168 32 168 C39 169 42 175 37 181 C34 185 28 185 25 181Z"/>
-          <path stroke-width=".55" d="M26 181 Q31 174 37 170"/>
-          <path stroke-width=".85" d="M43 192 C39 187 42 180 49 180 C56 180 59 186 54 192 C51 196 46 196 43 192Z"/>
-          <path stroke-width=".55" d="M44 192 Q49 185 55 182"/>
-        </g>
-      </svg>
-    </div>
-
-    <div class="botanical right" aria-hidden="true">
-      <svg viewBox="0 0 150 200">
-        <g fill="none" stroke="#805B43" stroke-linecap="round" stroke-linejoin="round">
-          <path stroke-width="1.05" d="M23 190 C43 158 59 130 77 101 C95 71 111 43 128 12"/>
-          <path stroke-width=".8" d="M46 154 C34 137 25 120 19 102"/>
-          <path stroke-width=".8" d="M65 121 C84 111 103 96 121 77"/>
-          <path stroke-width=".8" d="M91 78 C78 62 70 47 67 30"/>
-          <path stroke-width=".85" d="M67 30 C48 13 48 1 63 5 C79 10 80 23 67 30Z"/>
-          <path stroke-width=".55" d="M67 30 Q67 15 63 5"/>
-          <path stroke-width=".5" d="M67 30 Q57 17 53 10"/>
-          <path stroke-width=".85" d="M19 102 C1 84 3 66 18 69 C34 73 34 91 19 102Z"/>
-          <path stroke-width=".55" d="M19 102 Q19 84 18 69"/>
-          <path stroke-width=".5" d="M19 102 Q10 86 7 77"/>
-          <path stroke-width=".85" d="M121 77 C140 58 146 43 132 43 C116 44 110 62 121 77Z"/>
-          <path stroke-width=".55" d="M121 77 Q128 58 132 43"/>
-          <path stroke-width=".5" d="M121 77 Q134 59 141 53"/>
-          <path stroke-width="1.05" d="M66 166 C49 154 43 135 48 116 C53 93 70 72 91 68 C111 64 129 80 132 101 C136 124 122 149 103 164 C90 174 77 174 66 166Z"/>
-          <path stroke-width=".8" d="M66 166 C68 132 57 119 48 116"/>
-          <path stroke-width=".8" d="M73 170 C81 130 69 94 62 82"/>
-          <path stroke-width=".8" d="M82 172 C93 132 84 91 81 72"/>
-          <path stroke-width=".8" d="M92 170 C107 132 99 91 98 68"/>
-          <path stroke-width=".8" d="M102 164 C120 134 126 113 132 101"/>
-          <path stroke-width=".5" d="M51 119 Q58 123 61 132"/>
-          <path stroke-width=".5" d="M50 132 Q57 136 62 145"/>
-          <path stroke-width=".5" d="M57 148 Q64 152 69 159"/>
-          <path stroke-width=".5" d="M119 91 Q126 98 128 107"/>
-          <path stroke-width=".5" d="M115 108 Q123 114 125 123"/>
-          <path stroke-width=".5" d="M108 128 Q115 134 117 142"/>
-          <path stroke-width=".85" d="M25 181 C21 175 25 168 32 168 C39 169 42 175 37 181 C34 185 28 185 25 181Z"/>
-          <path stroke-width=".55" d="M26 181 Q31 174 37 170"/>
-          <path stroke-width=".85" d="M43 192 C39 187 42 180 49 180 C56 180 59 186 54 192 C51 196 46 196 43 192Z"/>
-          <path stroke-width=".55" d="M44 192 Q49 185 55 182"/>
-        </g>
-      </svg>
-    </div>
-
+  <section class="order-section">
     <div class="content">
       <div class="eyebrow">Let's Make It Sweet</div>
       <h2>Ready to Order?</h2>
+
       <div class="botanical-divider" aria-hidden="true">❧</div>
+
       <p>
-        Choose your favorite treats and message us on WhatsApp.
-        We'd love to hear from you!
+        Contact Marownie with any questions about our brownies.
       </p>
+
       <a class="button"
-         href="https://wa.me/13478881927?text=Hello%20Marownie!%20I%20would%20like%20to%20place%20an%20order."
+         href="https://wa.me/13478881927?text=Hello%20Marownie!%20I%27d%20like%20to%20ask%20about%20your%20brownies."
          target="_blank" rel="noopener noreferrer">
-        ORDER ON WHATSAPP
+        CONTACT US ON WHATSAPP
       </a>
     </div>
-
   </section>
 
   <footer>
     <p class="brand">MAROWNIE</p>
-    <p>Homemade Desserts, Fresh Bread &amp; Sweet Buns</p>
+    <p>Homemade Brownies, Oreshki &amp; Tiramisu</p>
     <p>&copy; 2026 Marownie. All rights reserved.</p>
   </footer>
 
-  <!-- Shared shopping cart script -->
   <script src="cart.js"></script>
+
+  <script>
+    /* Tap or click a photo to see the next image */
+
+    document.querySelectorAll('.brownie-hover').forEach(gallery => {
+      const images = Array.from(gallery.querySelectorAll('img'));
+
+      images.forEach(image => {
+        image.addEventListener('error', () => {
+          image.style.display = 'none';
+        });
+      });
+
+      if (images.length < 2) return;
+
+      let currentIndex = 0;
+
+      function showImage(index) {
+        currentIndex = index;
+        gallery.classList.add('is-tapped');
+
+        images.forEach((image, i) => {
+          image.classList.toggle('is-active', i === currentIndex);
+        });
+      }
+
+      gallery.addEventListener('click', () => {
+        const availableImages = images.filter(image =>
+          image.complete && image.naturalWidth > 0
+        );
+
+        if (availableImages.length < 2) return;
+
+        let nextIndex = (currentIndex + 1) % images.length;
+
+        while (
+          nextIndex !== currentIndex &&
+          (!images[nextIndex].complete || images[nextIndex].naturalWidth === 0)
+        ) {
+          nextIndex = (nextIndex + 1) % images.length;
+        }
+
+        if (nextIndex !== currentIndex) {
+          showImage(nextIndex);
+        }
+      });
+
+      gallery.setAttribute('tabindex', '0');
+      gallery.setAttribute('role', 'button');
+      gallery.setAttribute('aria-label', 'Tap to see the next photo');
+
+      gallery.addEventListener('keydown', event => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          gallery.click();
+        }
+      });
+    });
+  </script>
 
 </body>
 </html>
