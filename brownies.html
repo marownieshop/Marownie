@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -670,10 +671,10 @@
 
         <!-- Brownie Cookies -->
 
-        <article class="brownie-card">
-          <div class="brownie-hover">
-            <img src="fudgy-brownie-cookie.jpg" alt="Fudgy Brownie Cookie">
-            <img src="brownie-cookies-box.jpg" alt="Brownie Cookies in a box">
+        <article class="brownie-card" id="brownie-cookies-card">
+          <div class="brownie-hover" id="brownie-cookies-gallery">
+            <img src="fudgy-brownie-cookie.jpg" alt="Brownie Cookies — Single Piece">
+            <img src="brownie-cookies-box.jpg" alt="Brownie Cookies — Single Piece in a box">
           </div>
 
           <div class="card-content">
@@ -682,19 +683,32 @@
               Rich, chocolatey cookies with the soft,
               fudgy flavor of a classic brownie.
             </p>
-            <div class="price">$6</div>
+
+            <label class="variant-label" for="brownie-cookies-variant">
+              Choose Your Option
+            </label>
+
+            <select class="variant-select" id="brownie-cookies-variant">
+              <option value="single">Single Piece — $6</option>
+              <option value="box">7 × 7 inch Box — $43</option>
+            </select>
+
+            <div class="price" id="brownie-cookies-price" aria-live="polite">$6</div>
 
             <button class="button cart-add" type="button"
+              id="brownie-cookies-add"
               data-cart-add
-              data-product-id="brownie-cookies"
-              data-product-name="Brownie Cookies"
+              data-product-id="brownie-cookies-single"
+              data-product-name="Brownie Cookies — Single Piece"
               data-product-price="6"
-              data-product-image="fudgy-brownie-cookie.jpg">
+              data-product-image="fudgy-brownie-cookie.jpg"
+              data-product-unit="Single Piece">
               ADD TO CART
             </button>
 
             <a class="button whatsapp-order"
-               href="https://wa.me/13478881927?text=Hello%20Marownie!%20I%27d%20like%20to%20order%20Brownie%20Cookies."
+               id="brownie-cookies-whatsapp"
+               href="https://wa.me/13478881927?text=Hello%20Marownie!"
                target="_blank" rel="noopener noreferrer">
               ORDER ON WHATSAPP
             </a>
@@ -1045,6 +1059,99 @@
     }
 
     cranberryVariant.addEventListener('change', updateCranberryBrownieOption);
+
+
+    /* Brownie Cookies: update photos, price and order details */
+
+    const brownieCookiesVariant = document.getElementById('brownie-cookies-variant');
+    const brownieCookiesPrice = document.getElementById('brownie-cookies-price');
+    const brownieCookiesAddButton = document.getElementById('brownie-cookies-add');
+    const brownieCookiesWhatsApp = document.getElementById('brownie-cookies-whatsapp');
+    const brownieCookiesGallery = document.getElementById('brownie-cookies-gallery');
+
+    const brownieCookiesGalleryImages = Array.from(
+      brownieCookiesGallery.querySelectorAll('img')
+    );
+
+    const brownieCookiesPhotos = {
+      single: [
+        {
+          src: 'fudgy-brownie-cookie.jpg',
+          alt: 'Brownie Cookies — Single Piece'
+        },
+        {
+          src: 'brownie-cookies-box.jpg',
+          alt: 'Brownie Cookies — Single Piece in a box'
+        }
+      ],
+      box: [
+        {
+          src: 'brownie-cookies-large.jpg',
+          alt: 'Brownie Cookies — 7 by 7 inch Box'
+        },
+        {
+          src: 'classic-brownie-box 1.jpg',
+          alt: 'Brownie Cookies — Large 7 by 7 inch Box'
+        }
+      ]
+    };
+
+    function updateBrownieCookiesOption() {
+      const isBox = brownieCookiesVariant.value === 'box';
+
+      const selectedPhotos = isBox
+        ? brownieCookiesPhotos.box
+        : brownieCookiesPhotos.single;
+
+      /* Change both gallery photos */
+
+      brownieCookiesGalleryImages.forEach((image, index) => {
+        image.src = selectedPhotos[index].src;
+        image.alt = selectedPhotos[index].alt;
+        image.style.display = 'block';
+        image.classList.remove('is-active');
+      });
+
+      /* Return gallery to the first photo */
+
+      brownieCookiesGallery.classList.remove('is-tapped');
+      brownieCookiesGallery.dataset.currentIndex = '0';
+
+      /* Update price, cart and WhatsApp */
+
+      if (isBox) {
+        brownieCookiesPrice.textContent = '$43';
+
+        brownieCookiesAddButton.dataset.productId = 'brownie-cookies-box-7x7';
+        brownieCookiesAddButton.dataset.productName = 'Brownie Cookies — 7 × 7 inch Box';
+        brownieCookiesAddButton.dataset.productPrice = '43';
+        brownieCookiesAddButton.dataset.productImage = 'brownie-cookies-large.jpg';
+        brownieCookiesAddButton.dataset.productUnit = '7 × 7 inch Box';
+
+        brownieCookiesWhatsApp.href =
+          'https://wa.me/13478881927?text=' +
+          encodeURIComponent(
+            'Hello Marownie! I would like to order Brownie Cookies — 7 × 7 inch Box.'
+          );
+
+      } else {
+        brownieCookiesPrice.textContent = '$6';
+
+        brownieCookiesAddButton.dataset.productId = 'brownie-cookies-single';
+        brownieCookiesAddButton.dataset.productName = 'Brownie Cookies — Single Piece';
+        brownieCookiesAddButton.dataset.productPrice = '6';
+        brownieCookiesAddButton.dataset.productImage = 'fudgy-brownie-cookie.jpg';
+        brownieCookiesAddButton.dataset.productUnit = 'Single Piece';
+
+        brownieCookiesWhatsApp.href =
+          'https://wa.me/13478881927?text=' +
+          encodeURIComponent(
+            'Hello Marownie! I would like to order Brownie Cookies — Single Piece.'
+          );
+      }
+    }
+
+    brownieCookiesVariant.addEventListener('change', updateBrownieCookiesOption);
 
 
     /* Gallery photo switching */
