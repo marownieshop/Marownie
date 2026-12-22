@@ -296,6 +296,35 @@
       font-weight: 500;
     }
 
+    /* Classic Brownie size selection */
+
+    .variant-label {
+      display: block;
+      margin: 14px 0 7px;
+      color: var(--burgundy);
+      font-size: 12px;
+      font-weight: 600;
+      text-align: left;
+    }
+
+    .variant-select {
+      display: block;
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 0;
+      background: #FFFFFF;
+      color: var(--ink);
+      font-family: "DM Sans", sans-serif;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .variant-select:focus {
+      outline: 2px solid var(--leaf);
+      outline-offset: 2px;
+    }
+
     .button {
       display: inline-block;
       align-self: center;
@@ -535,7 +564,7 @@
 
         <!-- Classic Brownie -->
 
-        <article class="brownie-card">
+        <article class="brownie-card" id="classic-brownie-card">
           <div class="brownie-hover">
             <img src="classic-brownie 1.jpg" alt="Classic Brownie">
             <img src="classic-brownie-box.jpg" alt="Classic Brownie in an individual box">
@@ -548,19 +577,32 @@
               A rich chocolate brownie with a soft, fudgy
               texture and deep cocoa flavor.
             </p>
-            <div class="price">$6</div>
+
+            <label class="variant-label" for="classic-brownie-variant">
+              Choose Your Option
+            </label>
+
+            <select class="variant-select" id="classic-brownie-variant">
+              <option value="single">Single Piece — $6</option>
+              <option value="box">7 × 7 inch Box — $37</option>
+            </select>
+
+            <div class="price" id="classic-brownie-price" aria-live="polite">$6</div>
 
             <button class="button cart-add" type="button"
+              id="classic-brownie-add"
               data-cart-add
-              data-product-id="classic-brownie"
-              data-product-name="Classic Brownie"
+              data-product-id="classic-brownie-single"
+              data-product-name="Classic Brownie — Single Piece"
               data-product-price="6"
-              data-product-image="classic-brownie 1.jpg">
+              data-product-image="classic-brownie 1.jpg"
+              data-product-unit="Single Piece">
               ADD TO CART
             </button>
 
             <a class="button whatsapp-order"
-               href="https://wa.me/13478881927?text=Hello%20Marownie!%20I%27d%20like%20to%20order%20a%20Classic%20Brownie."
+               id="classic-brownie-whatsapp"
+               href="https://wa.me/13478881927?text=Hello%20Marownie!%20I%27d%20like%20to%20order%20a%20Classic%20Brownie%20-%20Single%20Piece."
                target="_blank" rel="noopener noreferrer">
               ORDER ON WHATSAPP
             </a>
@@ -795,6 +837,45 @@
   <script src="cart.js"></script>
 
   <script>
+    /* Classic Brownie: update the selected size, price and cart details */
+
+    const classicVariant = document.getElementById('classic-brownie-variant');
+    const classicPrice = document.getElementById('classic-brownie-price');
+    const classicAddButton = document.getElementById('classic-brownie-add');
+    const classicWhatsApp = document.getElementById('classic-brownie-whatsapp');
+
+    function updateClassicBrownieOption() {
+      const isBox = classicVariant.value === 'box';
+
+      if (isBox) {
+        classicPrice.textContent = '$37';
+
+        classicAddButton.dataset.productId = 'classic-brownie-box-7x7';
+        classicAddButton.dataset.productName = 'Classic Brownie — 7 × 7 inch Box';
+        classicAddButton.dataset.productPrice = '37';
+        classicAddButton.dataset.productImage = 'classic-brownie-box 1.jpg';
+        classicAddButton.dataset.productUnit = '7 × 7 inch Box';
+
+        classicWhatsApp.href =
+          'https://wa.me/13478881927?text=' +
+          encodeURIComponent('Hello Marownie! I would like to order a Classic Brownie — 7 × 7 inch Box.');
+      } else {
+        classicPrice.textContent = '$6';
+
+        classicAddButton.dataset.productId = 'classic-brownie-single';
+        classicAddButton.dataset.productName = 'Classic Brownie — Single Piece';
+        classicAddButton.dataset.productPrice = '6';
+        classicAddButton.dataset.productImage = 'classic-brownie 1.jpg';
+        classicAddButton.dataset.productUnit = 'Single Piece';
+
+        classicWhatsApp.href =
+          'https://wa.me/13478881927?text=' +
+          encodeURIComponent('Hello Marownie! I would like to order a Classic Brownie — Single Piece.');
+      }
+    }
+
+    classicVariant.addEventListener('change', updateClassicBrownieOption);
+
     /* Tap or click a photo to see the next image */
 
     document.querySelectorAll('.brownie-hover').forEach(gallery => {
