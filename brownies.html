@@ -717,10 +717,10 @@
 
         <!-- Pecan Chocolate Brownie -->
 
-        <article class="brownie-card">
-          <div class="brownie-hover">
-            <img src="pecan-chocolate-brownie.jpg" alt="Pecan Chocolate Brownie">
-            <img src="pecan-chocolate-brownie-box.jpg" alt="Pecan Chocolate Brownie in a box">
+        <article class="brownie-card" id="pecan-chocolate-brownie-card">
+          <div class="brownie-hover" id="pecan-chocolate-brownie-gallery">
+            <img src="pecan-chocolate-brownie.jpg" alt="Pecan Chocolate Brownie — Single Piece">
+            <img src="pecan-chocolate-brownie-box.jpg" alt="Pecan Chocolate Brownie — Single Piece in a box">
           </div>
 
           <div class="card-content">
@@ -729,19 +729,32 @@
               A rich chocolate brownie topped with
               crunchy pecans for a delicious nutty finish.
             </p>
-            <div class="price">$6</div>
+
+            <label class="variant-label" for="pecan-chocolate-brownie-variant">
+              Choose Your Option
+            </label>
+
+            <select class="variant-select" id="pecan-chocolate-brownie-variant">
+              <option value="single">Single Piece — $6</option>
+              <option value="box">7 × 7 inch Box — $39</option>
+            </select>
+
+            <div class="price" id="pecan-chocolate-brownie-price" aria-live="polite">$6</div>
 
             <button class="button cart-add" type="button"
+              id="pecan-chocolate-brownie-add"
               data-cart-add
-              data-product-id="pecan-chocolate-brownie"
-              data-product-name="Pecan Chocolate Brownie"
+              data-product-id="pecan-chocolate-brownie-single"
+              data-product-name="Pecan Chocolate Brownie — Single Piece"
               data-product-price="6"
-              data-product-image="pecan-chocolate-brownie.jpg">
+              data-product-image="pecan-chocolate-brownie.jpg"
+              data-product-unit="Single Piece">
               ADD TO CART
             </button>
 
             <a class="button whatsapp-order"
-               href="https://wa.me/13478881927?text=Hello%20Marownie!%20I%27d%20like%20to%20order%20a%20Pecan%20Chocolate%20Brownie."
+               id="pecan-chocolate-brownie-whatsapp"
+               href="https://wa.me/13478881927?text=Hello%20Marownie!"
                target="_blank" rel="noopener noreferrer">
               ORDER ON WHATSAPP
             </a>
@@ -1152,6 +1165,99 @@
     }
 
     brownieCookiesVariant.addEventListener('change', updateBrownieCookiesOption);
+
+
+    /* Pecan Chocolate Brownie: update photos, price and order details */
+
+    const pecanVariant = document.getElementById('pecan-chocolate-brownie-variant');
+    const pecanPrice = document.getElementById('pecan-chocolate-brownie-price');
+    const pecanAddButton = document.getElementById('pecan-chocolate-brownie-add');
+    const pecanWhatsApp = document.getElementById('pecan-chocolate-brownie-whatsapp');
+    const pecanGallery = document.getElementById('pecan-chocolate-brownie-gallery');
+
+    const pecanGalleryImages = Array.from(
+      pecanGallery.querySelectorAll('img')
+    );
+
+    const pecanPhotos = {
+      single: [
+        {
+          src: 'pecan-chocolate-brownie.jpg',
+          alt: 'Pecan Chocolate Brownie — Single Piece'
+        },
+        {
+          src: 'pecan-chocolate-brownie-box.jpg',
+          alt: 'Pecan Chocolate Brownie — Single Piece in a box'
+        }
+      ],
+      box: [
+        {
+          src: 'pecan-chocolate-brownie 1.jpg',
+          alt: 'Pecan Chocolate Brownie — 7 by 7 inch Box'
+        },
+        {
+          src: 'classic-brownie-box 1.jpg',
+          alt: 'Pecan Chocolate Brownie — Large 7 by 7 inch Box'
+        }
+      ]
+    };
+
+    function updatePecanBrownieOption() {
+      const isBox = pecanVariant.value === 'box';
+
+      const selectedPhotos = isBox
+        ? pecanPhotos.box
+        : pecanPhotos.single;
+
+      /* Change both gallery photos */
+
+      pecanGalleryImages.forEach((image, index) => {
+        image.src = selectedPhotos[index].src;
+        image.alt = selectedPhotos[index].alt;
+        image.style.display = 'block';
+        image.classList.remove('is-active');
+      });
+
+      /* Return gallery to the first photo */
+
+      pecanGallery.classList.remove('is-tapped');
+      pecanGallery.dataset.currentIndex = '0';
+
+      /* Update price, cart and WhatsApp */
+
+      if (isBox) {
+        pecanPrice.textContent = '$39';
+
+        pecanAddButton.dataset.productId = 'pecan-chocolate-brownie-box-7x7';
+        pecanAddButton.dataset.productName = 'Pecan Chocolate Brownie — 7 × 7 inch Box';
+        pecanAddButton.dataset.productPrice = '39';
+        pecanAddButton.dataset.productImage = 'pecan-chocolate-brownie 1.jpg';
+        pecanAddButton.dataset.productUnit = '7 × 7 inch Box';
+
+        pecanWhatsApp.href =
+          'https://wa.me/13478881927?text=' +
+          encodeURIComponent(
+            'Hello Marownie! I would like to order a Pecan Chocolate Brownie — 7 × 7 inch Box.'
+          );
+
+      } else {
+        pecanPrice.textContent = '$6';
+
+        pecanAddButton.dataset.productId = 'pecan-chocolate-brownie-single';
+        pecanAddButton.dataset.productName = 'Pecan Chocolate Brownie — Single Piece';
+        pecanAddButton.dataset.productPrice = '6';
+        pecanAddButton.dataset.productImage = 'pecan-chocolate-brownie.jpg';
+        pecanAddButton.dataset.productUnit = 'Single Piece';
+
+        pecanWhatsApp.href =
+          'https://wa.me/13478881927?text=' +
+          encodeURIComponent(
+            'Hello Marownie! I would like to order a Pecan Chocolate Brownie — Single Piece.'
+          );
+      }
+    }
+
+    pecanVariant.addEventListener('change', updatePecanBrownieOption);
 
 
     /* Gallery photo switching */
