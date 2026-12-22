@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -296,7 +295,7 @@
       font-weight: 500;
     }
 
-    /* Classic Brownie size selection */
+    /* Brownie size selection */
 
     .variant-label {
       display: block;
@@ -796,10 +795,10 @@
 
         <!-- Chocolate Brownie with Vanilla Soufflé -->
 
-        <article class="brownie-card">
-          <div class="brownie-hover">
-            <img src="chocolate-brownie-vanilla-souffle.jpeg" alt="Chocolate Brownie with Vanilla Soufflé">
-            <img src="chocolate-brownie-vanilla-souffle%20box.jpeg" alt="Chocolate Brownie with Vanilla Soufflé in a box">
+        <article class="brownie-card" id="vanilla-souffle-brownie-card">
+          <div class="brownie-hover" id="vanilla-souffle-brownie-gallery">
+            <img src="chocolate-brownie-vanilla-souffle.jpeg" alt="Chocolate Brownie with Vanilla Soufflé — Single Piece">
+            <img src="chocolate-brownie-vanilla-souffle box.jpeg" alt="Chocolate Brownie with Vanilla Soufflé — Single Piece in a box">
           </div>
 
           <div class="card-content">
@@ -809,19 +808,32 @@
               a light and delicate vanilla soufflé layer,
               finished with a smooth chocolate glaze.
             </p>
-            <div class="price">$7</div>
+
+            <label class="variant-label" for="vanilla-souffle-brownie-variant">
+              Choose Your Option
+            </label>
+
+            <select class="variant-select" id="vanilla-souffle-brownie-variant">
+              <option value="single">Single Piece — $7</option>
+              <option value="box">7 × 7 inch Box — $47</option>
+            </select>
+
+            <div class="price" id="vanilla-souffle-brownie-price" aria-live="polite">$7</div>
 
             <button class="button cart-add" type="button"
+              id="vanilla-souffle-brownie-add"
               data-cart-add
-              data-product-id="vanilla-souffle-brownie"
-              data-product-name="Chocolate Brownie with Vanilla Soufflé"
+              data-product-id="vanilla-souffle-brownie-single"
+              data-product-name="Chocolate Brownie with Vanilla Soufflé — Single Piece"
               data-product-price="7"
-              data-product-image="chocolate-brownie-vanilla-souffle.jpeg">
+              data-product-image="chocolate-brownie-vanilla-souffle.jpeg"
+              data-product-unit="Single Piece">
               ADD TO CART
             </button>
 
             <a class="button whatsapp-order"
-               href="https://wa.me/13478881927?text=Hello%20Marownie!%20I%27d%20like%20to%20order%20a%20Chocolate%20Brownie%20with%20Vanilla%20Souffle."
+               id="vanilla-souffle-brownie-whatsapp"
+               href="https://wa.me/13478881927?text=Hello%20Marownie!"
                target="_blank" rel="noopener noreferrer">
               ORDER ON WHATSAPP
             </a>
@@ -931,8 +943,6 @@
         ? classicPhotos.box
         : classicPhotos.single;
 
-      /* Change both gallery photos */
-
       classicGalleryImages.forEach((image, index) => {
         image.src = selectedPhotos[index].src;
         image.alt = selectedPhotos[index].alt;
@@ -940,12 +950,8 @@
         image.classList.remove('is-active');
       });
 
-      /* Return gallery to the first photo */
-
       classicGallery.classList.remove('is-tapped');
       classicGallery.dataset.currentIndex = '0';
-
-      /* Update price, cart and WhatsApp */
 
       if (isBox) {
         classicPrice.textContent = '$37';
@@ -1023,8 +1029,6 @@
         ? cranberryPhotos.box
         : cranberryPhotos.single;
 
-      /* Change both gallery photos */
-
       cranberryGalleryImages.forEach((image, index) => {
         image.src = selectedPhotos[index].src;
         image.alt = selectedPhotos[index].alt;
@@ -1032,12 +1036,8 @@
         image.classList.remove('is-active');
       });
 
-      /* Return gallery to the first photo */
-
       cranberryGallery.classList.remove('is-tapped');
       cranberryGallery.dataset.currentIndex = '0';
-
-      /* Update price, cart and WhatsApp */
 
       if (isBox) {
         cranberryPrice.textContent = '$38';
@@ -1111,12 +1111,9 @@
 
     function updateBrownieCookiesOption() {
       const isBox = brownieCookiesVariant.value === 'box';
-
       const selectedPhotos = isBox
         ? brownieCookiesPhotos.box
         : brownieCookiesPhotos.single;
-
-      /* Change both gallery photos */
 
       brownieCookiesGalleryImages.forEach((image, index) => {
         image.src = selectedPhotos[index].src;
@@ -1125,12 +1122,8 @@
         image.classList.remove('is-active');
       });
 
-      /* Return gallery to the first photo */
-
       brownieCookiesGallery.classList.remove('is-tapped');
       brownieCookiesGallery.dataset.currentIndex = '0';
-
-      /* Update price, cart and WhatsApp */
 
       if (isBox) {
         brownieCookiesPrice.textContent = '$43';
@@ -1204,12 +1197,9 @@
 
     function updatePecanBrownieOption() {
       const isBox = pecanVariant.value === 'box';
-
       const selectedPhotos = isBox
         ? pecanPhotos.box
         : pecanPhotos.single;
-
-      /* Change both gallery photos */
 
       pecanGalleryImages.forEach((image, index) => {
         image.src = selectedPhotos[index].src;
@@ -1218,12 +1208,8 @@
         image.classList.remove('is-active');
       });
 
-      /* Return gallery to the first photo */
-
       pecanGallery.classList.remove('is-tapped');
       pecanGallery.dataset.currentIndex = '0';
-
-      /* Update price, cart and WhatsApp */
 
       if (isBox) {
         pecanPrice.textContent = '$39';
@@ -1258,6 +1244,100 @@
     }
 
     pecanVariant.addEventListener('change', updatePecanBrownieOption);
+
+
+    /* Chocolate Brownie with Vanilla Soufflé:
+       update photos, price, cart and WhatsApp */
+
+    const vanillaSouffleVariant = document.getElementById('vanilla-souffle-brownie-variant');
+    const vanillaSoufflePrice = document.getElementById('vanilla-souffle-brownie-price');
+    const vanillaSouffleAddButton = document.getElementById('vanilla-souffle-brownie-add');
+    const vanillaSouffleWhatsApp = document.getElementById('vanilla-souffle-brownie-whatsapp');
+    const vanillaSouffleGallery = document.getElementById('vanilla-souffle-brownie-gallery');
+
+    const vanillaSouffleGalleryImages = Array.from(
+      vanillaSouffleGallery.querySelectorAll('img')
+    );
+
+    const vanillaSoufflePhotos = {
+      single: [
+        {
+          src: 'chocolate-brownie-vanilla-souffle.jpeg',
+          alt: 'Chocolate Brownie with Vanilla Soufflé — Single Piece'
+        },
+        {
+          src: 'chocolate-brownie-vanilla-souffle box.jpeg',
+          alt: 'Chocolate Brownie with Vanilla Soufflé — Single Piece in a box'
+        }
+      ],
+      box: [
+        {
+          src: 'chocolate-brownie-vanilla-souffle 1.jpeg',
+          alt: 'Chocolate Brownie with Vanilla Soufflé — 7 by 7 inch Box'
+        },
+        {
+          src: 'classic-brownie-box 1.jpg',
+          alt: 'Chocolate Brownie with Vanilla Soufflé — Large 7 by 7 inch Box'
+        }
+      ]
+    };
+
+    function updateVanillaSouffleOption() {
+      const isBox = vanillaSouffleVariant.value === 'box';
+
+      const selectedPhotos = isBox
+        ? vanillaSoufflePhotos.box
+        : vanillaSoufflePhotos.single;
+
+      /* Change both gallery photos */
+
+      vanillaSouffleGalleryImages.forEach((image, index) => {
+        image.src = selectedPhotos[index].src;
+        image.alt = selectedPhotos[index].alt;
+        image.style.display = 'block';
+        image.classList.remove('is-active');
+      });
+
+      /* Return gallery to the first photo */
+
+      vanillaSouffleGallery.classList.remove('is-tapped');
+      vanillaSouffleGallery.dataset.currentIndex = '0';
+
+      /* Update price, cart and WhatsApp */
+
+      if (isBox) {
+        vanillaSoufflePrice.textContent = '$47';
+
+        vanillaSouffleAddButton.dataset.productId = 'vanilla-souffle-brownie-box-7x7';
+        vanillaSouffleAddButton.dataset.productName = 'Chocolate Brownie with Vanilla Soufflé — 7 × 7 inch Box';
+        vanillaSouffleAddButton.dataset.productPrice = '47';
+        vanillaSouffleAddButton.dataset.productImage = 'chocolate-brownie-vanilla-souffle 1.jpeg';
+        vanillaSouffleAddButton.dataset.productUnit = '7 × 7 inch Box';
+
+        vanillaSouffleWhatsApp.href =
+          'https://wa.me/13478881927?text=' +
+          encodeURIComponent(
+            'Hello Marownie! I would like to order a Chocolate Brownie with Vanilla Soufflé — 7 × 7 inch Box ($47).'
+          );
+
+      } else {
+        vanillaSoufflePrice.textContent = '$7';
+
+        vanillaSouffleAddButton.dataset.productId = 'vanilla-souffle-brownie-single';
+        vanillaSouffleAddButton.dataset.productName = 'Chocolate Brownie with Vanilla Soufflé — Single Piece';
+        vanillaSouffleAddButton.dataset.productPrice = '7';
+        vanillaSouffleAddButton.dataset.productImage = 'chocolate-brownie-vanilla-souffle.jpeg';
+        vanillaSouffleAddButton.dataset.productUnit = 'Single Piece';
+
+        vanillaSouffleWhatsApp.href =
+          'https://wa.me/13478881927?text=' +
+          encodeURIComponent(
+            'Hello Marownie! I would like to order a Chocolate Brownie with Vanilla Soufflé — Single Piece ($7).'
+          );
+      }
+    }
+
+    vanillaSouffleVariant.addEventListener('change', updateVanillaSouffleOption);
 
 
     /* Gallery photo switching */
