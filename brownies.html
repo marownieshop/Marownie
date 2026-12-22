@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -625,10 +624,10 @@
 
         <!-- Cranberry Brownie -->
 
-        <article class="brownie-card">
-          <div class="brownie-hover">
-            <img src="cranberry-brownie.jpg" alt="Cranberry Brownie">
-            <img src="cranberry-brownie-box.jpg" alt="Cranberry Brownie in a box">
+        <article class="brownie-card" id="cranberry-brownie-card">
+          <div class="brownie-hover" id="cranberry-brownie-gallery">
+            <img src="cranberry-brownie.jpg" alt="Cranberry Brownie — Single Piece">
+            <img src="cranberry-brownie-box.jpg" alt="Cranberry Brownie — Single Piece in an individual box">
           </div>
 
           <div class="card-content">
@@ -637,19 +636,32 @@
               Rich chocolate brownie with cranberries
               for a delicious sweet-and-tart contrast.
             </p>
-            <div class="price">$6</div>
+
+            <label class="variant-label" for="cranberry-brownie-variant">
+              Choose Your Option
+            </label>
+
+            <select class="variant-select" id="cranberry-brownie-variant">
+              <option value="single">Single Piece — $6</option>
+              <option value="box">7 × 7 inch Box — $38</option>
+            </select>
+
+            <div class="price" id="cranberry-brownie-price" aria-live="polite">$6</div>
 
             <button class="button cart-add" type="button"
+              id="cranberry-brownie-add"
               data-cart-add
-              data-product-id="cranberry-brownie"
-              data-product-name="Cranberry Brownie"
+              data-product-id="cranberry-brownie-single"
+              data-product-name="Cranberry Brownie — Single Piece"
               data-product-price="6"
-              data-product-image="cranberry-brownie.jpg">
+              data-product-image="cranberry-brownie.jpg"
+              data-product-unit="Single Piece">
               ADD TO CART
             </button>
 
             <a class="button whatsapp-order"
-               href="https://wa.me/13478881927?text=Hello%20Marownie!%20I%27d%20like%20to%20order%20a%20Cranberry%20Brownie."
+               id="cranberry-brownie-whatsapp"
+               href="https://wa.me/13478881927?text=Hello%20Marownie!"
                target="_blank" rel="noopener noreferrer">
               ORDER ON WHATSAPP
             </a>
@@ -941,6 +953,98 @@
     }
 
     classicVariant.addEventListener('change', updateClassicBrownieOption);
+
+
+    /* Cranberry Brownie: update photos, price and order details */
+
+    const cranberryVariant = document.getElementById('cranberry-brownie-variant');
+    const cranberryPrice = document.getElementById('cranberry-brownie-price');
+    const cranberryAddButton = document.getElementById('cranberry-brownie-add');
+    const cranberryWhatsApp = document.getElementById('cranberry-brownie-whatsapp');
+    const cranberryGallery = document.getElementById('cranberry-brownie-gallery');
+
+    const cranberryGalleryImages = Array.from(
+      cranberryGallery.querySelectorAll('img')
+    );
+
+    const cranberryPhotos = {
+      single: [
+        {
+          src: 'cranberry-brownie.jpg',
+          alt: 'Cranberry Brownie — Single Piece'
+        },
+        {
+          src: 'cranberry-brownie-box.jpg',
+          alt: 'Cranberry Brownie — Single Piece in an individual box'
+        }
+      ],
+      box: [
+        {
+          src: 'cranberry-brownie-large.jpg',
+          alt: 'Cranberry Brownie — 7 by 7 inch Box'
+        },
+        {
+          src: 'classic-brownie-box 1.jpg',
+          alt: 'Cranberry Brownie — Large 7 by 7 inch Box'
+        }
+      ]
+    };
+
+    function updateCranberryBrownieOption() {
+      const isBox = cranberryVariant.value === 'box';
+      const selectedPhotos = isBox
+        ? cranberryPhotos.box
+        : cranberryPhotos.single;
+
+      /* Change both gallery photos */
+
+      cranberryGalleryImages.forEach((image, index) => {
+        image.src = selectedPhotos[index].src;
+        image.alt = selectedPhotos[index].alt;
+        image.style.display = 'block';
+        image.classList.remove('is-active');
+      });
+
+      /* Return gallery to the first photo */
+
+      cranberryGallery.classList.remove('is-tapped');
+      cranberryGallery.dataset.currentIndex = '0';
+
+      /* Update price, cart and WhatsApp */
+
+      if (isBox) {
+        cranberryPrice.textContent = '$38';
+
+        cranberryAddButton.dataset.productId = 'cranberry-brownie-box-7x7';
+        cranberryAddButton.dataset.productName = 'Cranberry Brownie — 7 × 7 inch Box';
+        cranberryAddButton.dataset.productPrice = '38';
+        cranberryAddButton.dataset.productImage = 'cranberry-brownie-large.jpg';
+        cranberryAddButton.dataset.productUnit = '7 × 7 inch Box';
+
+        cranberryWhatsApp.href =
+          'https://wa.me/13478881927?text=' +
+          encodeURIComponent(
+            'Hello Marownie! I would like to order a Cranberry Brownie — 7 × 7 inch Box.'
+          );
+
+      } else {
+        cranberryPrice.textContent = '$6';
+
+        cranberryAddButton.dataset.productId = 'cranberry-brownie-single';
+        cranberryAddButton.dataset.productName = 'Cranberry Brownie — Single Piece';
+        cranberryAddButton.dataset.productPrice = '6';
+        cranberryAddButton.dataset.productImage = 'cranberry-brownie.jpg';
+        cranberryAddButton.dataset.productUnit = 'Single Piece';
+
+        cranberryWhatsApp.href =
+          'https://wa.me/13478881927?text=' +
+          encodeURIComponent(
+            'Hello Marownie! I would like to order a Cranberry Brownie — Single Piece.'
+          );
+      }
+    }
+
+    cranberryVariant.addEventListener('change', updateCranberryBrownieOption);
 
 
     /* Gallery photo switching */
