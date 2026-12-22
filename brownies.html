@@ -302,7 +302,8 @@
       display: block;
       margin: 14px 0 7px;
       color: var(--burgundy);
-      font-size: 12px;
+      font-family: "DM Sans", sans-serif;
+      font-size: 13px;
       font-weight: 600;
       text-align: left;
     }
@@ -310,17 +311,31 @@
     .variant-select {
       display: block;
       width: 100%;
+      min-height: 46px;
       padding: 12px 14px;
       border: 1px solid var(--line);
       border-radius: 0;
-      background: #FFFFFF;
-      color: var(--ink);
+      background-color: var(--paper);
+      color: var(--burgundy);
       font-family: "DM Sans", sans-serif;
       font-size: 14px;
+      font-weight: 500;
       cursor: pointer;
+      accent-color: var(--leaf);
+    }
+
+    .variant-select option {
+      background-color: var(--paper);
+      color: var(--burgundy);
+      font-family: "DM Sans", sans-serif;
+    }
+
+    .variant-select:hover {
+      border-color: var(--leaf);
     }
 
     .variant-select:focus {
+      border-color: var(--leaf);
       outline: 2px solid var(--leaf);
       outline-offset: 2px;
     }
@@ -565,10 +580,9 @@
         <!-- Classic Brownie -->
 
         <article class="brownie-card" id="classic-brownie-card">
-          <div class="brownie-hover">
-            <img src="classic-brownie 1.jpg" alt="Classic Brownie">
-            <img src="classic-brownie-box.jpg" alt="Classic Brownie in an individual box">
-            <img src="classic-brownie-box 1.jpg" alt="Classic Brownie in a large 7 by 7 inch box">
+          <div class="brownie-hover" id="classic-brownie-gallery">
+            <img src="classic-brownie.jpg" alt="Classic Brownie — Single Piece">
+            <img src="classic-brownie-box.jpg" alt="Classic Brownie — Single Piece in an individual box">
           </div>
 
           <div class="card-content">
@@ -595,14 +609,14 @@
               data-product-id="classic-brownie-single"
               data-product-name="Classic Brownie — Single Piece"
               data-product-price="6"
-              data-product-image="classic-brownie 1.jpg"
+              data-product-image="classic-brownie.jpg"
               data-product-unit="Single Piece">
               ADD TO CART
             </button>
 
             <a class="button whatsapp-order"
                id="classic-brownie-whatsapp"
-               href="https://wa.me/13478881927?text=Hello%20Marownie!%20I%27d%20like%20to%20order%20a%20Classic%20Brownie%20-%20Single%20Piece."
+               href="https://wa.me/13478881927?text=Hello%20Marownie!"
                target="_blank" rel="noopener noreferrer">
               ORDER ON WHATSAPP
             </a>
@@ -837,15 +851,62 @@
   <script src="cart.js"></script>
 
   <script>
-    /* Classic Brownie: update the selected size, price and cart details */
+    /* Classic Brownie: update photos, price and order details */
 
     const classicVariant = document.getElementById('classic-brownie-variant');
     const classicPrice = document.getElementById('classic-brownie-price');
     const classicAddButton = document.getElementById('classic-brownie-add');
     const classicWhatsApp = document.getElementById('classic-brownie-whatsapp');
+    const classicGallery = document.getElementById('classic-brownie-gallery');
+
+    const classicGalleryImages = Array.from(
+      classicGallery.querySelectorAll('img')
+    );
+
+    const classicPhotos = {
+      single: [
+        {
+          src: 'classic-brownie.jpg',
+          alt: 'Classic Brownie — Single Piece'
+        },
+        {
+          src: 'classic-brownie-box.jpg',
+          alt: 'Classic Brownie — Single Piece in an individual box'
+        }
+      ],
+      box: [
+        {
+          src: 'classic-brownie 1.jpg',
+          alt: 'Classic Brownie — 7 by 7 inch Box'
+        },
+        {
+          src: 'classic-brownie-box 1.jpg',
+          alt: 'Classic Brownie — Large 7 by 7 inch Box'
+        }
+      ]
+    };
 
     function updateClassicBrownieOption() {
       const isBox = classicVariant.value === 'box';
+      const selectedPhotos = isBox
+        ? classicPhotos.box
+        : classicPhotos.single;
+
+      /* Change both gallery photos */
+
+      classicGalleryImages.forEach((image, index) => {
+        image.src = selectedPhotos[index].src;
+        image.alt = selectedPhotos[index].alt;
+        image.style.display = 'block';
+        image.classList.remove('is-active');
+      });
+
+      /* Return gallery to the first photo */
+
+      classicGallery.classList.remove('is-tapped');
+      classicGallery.dataset.currentIndex = '0';
+
+      /* Update price, cart and WhatsApp */
 
       if (isBox) {
         classicPrice.textContent = '$37';
@@ -853,72 +914,81 @@
         classicAddButton.dataset.productId = 'classic-brownie-box-7x7';
         classicAddButton.dataset.productName = 'Classic Brownie — 7 × 7 inch Box';
         classicAddButton.dataset.productPrice = '37';
-        classicAddButton.dataset.productImage = 'classic-brownie-box 1.jpg';
+        classicAddButton.dataset.productImage = 'classic-brownie 1.jpg';
         classicAddButton.dataset.productUnit = '7 × 7 inch Box';
 
         classicWhatsApp.href =
           'https://wa.me/13478881927?text=' +
-          encodeURIComponent('Hello Marownie! I would like to order a Classic Brownie — 7 × 7 inch Box.');
+          encodeURIComponent(
+            'Hello Marownie! I would like to order a Classic Brownie — 7 × 7 inch Box.'
+          );
+
       } else {
         classicPrice.textContent = '$6';
 
         classicAddButton.dataset.productId = 'classic-brownie-single';
         classicAddButton.dataset.productName = 'Classic Brownie — Single Piece';
         classicAddButton.dataset.productPrice = '6';
-        classicAddButton.dataset.productImage = 'classic-brownie 1.jpg';
+        classicAddButton.dataset.productImage = 'classic-brownie.jpg';
         classicAddButton.dataset.productUnit = 'Single Piece';
 
         classicWhatsApp.href =
           'https://wa.me/13478881927?text=' +
-          encodeURIComponent('Hello Marownie! I would like to order a Classic Brownie — Single Piece.');
+          encodeURIComponent(
+            'Hello Marownie! I would like to order a Classic Brownie — Single Piece.'
+          );
       }
     }
 
     classicVariant.addEventListener('change', updateClassicBrownieOption);
 
-    /* Tap or click a photo to see the next image */
+
+    /* Gallery photo switching */
 
     document.querySelectorAll('.brownie-hover').forEach(gallery => {
       const images = Array.from(gallery.querySelectorAll('img'));
+
+      gallery.dataset.currentIndex = '0';
 
       images.forEach(image => {
         image.addEventListener('error', () => {
           image.style.display = 'none';
         });
+
+        image.addEventListener('load', () => {
+          image.style.display = 'block';
+        });
       });
 
       if (images.length < 2) return;
 
-      let currentIndex = 0;
-
       function showImage(index) {
-        currentIndex = index;
+        gallery.dataset.currentIndex = String(index);
         gallery.classList.add('is-tapped');
 
         images.forEach((image, i) => {
-          image.classList.toggle('is-active', i === currentIndex);
+          image.classList.toggle('is-active', i === index);
         });
       }
 
       gallery.addEventListener('click', () => {
-        const availableImages = images.filter(image =>
-          image.complete && image.naturalWidth > 0
-        );
+        const currentIndex = Number(gallery.dataset.currentIndex || 0);
 
-        if (availableImages.length < 2) return;
+        const availableIndexes = images
+          .map((image, index) => ({ image, index }))
+          .filter(item =>
+            item.image.complete &&
+            item.image.naturalWidth > 0
+          )
+          .map(item => item.index);
 
-        let nextIndex = (currentIndex + 1) % images.length;
+        if (availableIndexes.length < 2) return;
 
-        while (
-          nextIndex !== currentIndex &&
-          (!images[nextIndex].complete || images[nextIndex].naturalWidth === 0)
-        ) {
-          nextIndex = (nextIndex + 1) % images.length;
-        }
+        const currentPosition = availableIndexes.indexOf(currentIndex);
+        const nextPosition = (currentPosition + 1) % availableIndexes.length;
+        const nextIndex = availableIndexes[nextPosition];
 
-        if (nextIndex !== currentIndex) {
-          showImage(nextIndex);
-        }
+        showImage(nextIndex);
       });
 
       gallery.setAttribute('tabindex', '0');
@@ -932,6 +1002,7 @@
         }
       });
     });
+
   </script>
 
 </body>
