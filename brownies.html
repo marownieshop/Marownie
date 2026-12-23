@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -763,10 +762,10 @@
 
         <!-- Caramel & Peanut Brownie -->
 
-        <article class="brownie-card">
-          <div class="brownie-hover">
-            <img src="caramel-peanut-brownie.jpg" alt="Caramel and Peanut Brownie">
-            <img src="caramel-peanut-brownie-closeup.jpg" alt="Caramel and Peanut Brownie in a box">
+        <article class="brownie-card" id="caramel-peanut-brownie-card">
+          <div class="brownie-hover" id="caramel-peanut-brownie-gallery">
+            <img src="caramel-peanut-brownie.jpg" alt="Caramel &amp; Peanut Brownie — Single Piece">
+            <img src="caramel-peanut-brownie-closeup.jpg" alt="Caramel &amp; Peanut Brownie — Single Piece close-up">
           </div>
 
           <div class="card-content">
@@ -775,19 +774,32 @@
               A fudgy chocolate brownie with buttery
               caramel and crunchy peanuts.
             </p>
-            <div class="price">$7</div>
+
+            <label class="variant-label" for="caramel-peanut-brownie-variant">
+              Choose Your Option
+            </label>
+
+            <select class="variant-select" id="caramel-peanut-brownie-variant">
+              <option value="single">Single Piece — $7</option>
+              <option value="box">7 × 7 inch Box — $47</option>
+            </select>
+
+            <div class="price" id="caramel-peanut-brownie-price" aria-live="polite">$7</div>
 
             <button class="button cart-add" type="button"
+              id="caramel-peanut-brownie-add"
               data-cart-add
-              data-product-id="caramel-peanut-brownie"
-              data-product-name="Caramel & Peanut Brownie"
+              data-product-id="caramel-peanut-brownie-single"
+              data-product-name="Caramel &amp; Peanut Brownie — Single Piece"
               data-product-price="7"
-              data-product-image="caramel-peanut-brownie.jpg">
+              data-product-image="caramel-peanut-brownie.jpg"
+              data-product-unit="Single Piece">
               ADD TO CART
             </button>
 
             <a class="button whatsapp-order"
-               href="https://wa.me/13478881927?text=Hello%20Marownie!%20I%27d%20like%20to%20order%20a%20Caramel%20and%20Peanut%20Brownie."
+               id="caramel-peanut-brownie-whatsapp"
+               href="https://wa.me/13478881927?text=Hello%20Marownie!"
                target="_blank" rel="noopener noreferrer">
               ORDER ON WHATSAPP
             </a>
@@ -1245,6 +1257,92 @@
     }
 
     pecanVariant.addEventListener('change', updatePecanBrownieOption);
+
+
+    /* Caramel & Peanut Brownie: update photos, price and order details */
+
+    const caramelPeanutVariant = document.getElementById('caramel-peanut-brownie-variant');
+    const caramelPeanutPrice = document.getElementById('caramel-peanut-brownie-price');
+    const caramelPeanutAddButton = document.getElementById('caramel-peanut-brownie-add');
+    const caramelPeanutWhatsApp = document.getElementById('caramel-peanut-brownie-whatsapp');
+    const caramelPeanutGallery = document.getElementById('caramel-peanut-brownie-gallery');
+
+    const caramelPeanutGalleryImages = Array.from(
+      caramelPeanutGallery.querySelectorAll('img')
+    );
+
+    const caramelPeanutPhotos = {
+      single: [
+        {
+          src: 'caramel-peanut-brownie.jpg',
+          alt: 'Caramel & Peanut Brownie — Single Piece'
+        },
+        {
+          src: 'caramel-peanut-brownie-closeup.jpg',
+          alt: 'Caramel & Peanut Brownie — Single Piece close-up'
+        }
+      ],
+      box: [
+        {
+          src: 'caramel-peanut-brownie 1.jpg',
+          alt: 'Caramel & Peanut Brownie — 7 by 7 inch Box'
+        },
+        {
+          src: 'classic-brownie-box 1.jpg',
+          alt: 'Caramel & Peanut Brownie — Large 7 by 7 inch Box'
+        }
+      ]
+    };
+
+    function updateCaramelPeanutBrownieOption() {
+      const isBox = caramelPeanutVariant.value === 'box';
+      const selectedPhotos = isBox
+        ? caramelPeanutPhotos.box
+        : caramelPeanutPhotos.single;
+
+      caramelPeanutGalleryImages.forEach((image, index) => {
+        image.src = selectedPhotos[index].src;
+        image.alt = selectedPhotos[index].alt;
+        image.style.display = 'block';
+        image.classList.remove('is-active');
+      });
+
+      caramelPeanutGallery.classList.remove('is-tapped');
+      caramelPeanutGallery.dataset.currentIndex = '0';
+
+      if (isBox) {
+        caramelPeanutPrice.textContent = '$47';
+
+        caramelPeanutAddButton.dataset.productId = 'caramel-peanut-brownie-box-7x7';
+        caramelPeanutAddButton.dataset.productName = 'Caramel & Peanut Brownie — 7 × 7 inch Box';
+        caramelPeanutAddButton.dataset.productPrice = '47';
+        caramelPeanutAddButton.dataset.productImage = 'caramel-peanut-brownie 1.jpg';
+        caramelPeanutAddButton.dataset.productUnit = '7 × 7 inch Box';
+
+        caramelPeanutWhatsApp.href =
+          'https://wa.me/13478881927?text=' +
+          encodeURIComponent(
+            'Hello Marownie! I would like to order a Caramel & Peanut Brownie — 7 × 7 inch Box ($47).'
+          );
+
+      } else {
+        caramelPeanutPrice.textContent = '$7';
+
+        caramelPeanutAddButton.dataset.productId = 'caramel-peanut-brownie-single';
+        caramelPeanutAddButton.dataset.productName = 'Caramel & Peanut Brownie — Single Piece';
+        caramelPeanutAddButton.dataset.productPrice = '7';
+        caramelPeanutAddButton.dataset.productImage = 'caramel-peanut-brownie.jpg';
+        caramelPeanutAddButton.dataset.productUnit = 'Single Piece';
+
+        caramelPeanutWhatsApp.href =
+          'https://wa.me/13478881927?text=' +
+          encodeURIComponent(
+            'Hello Marownie! I would like to order a Caramel & Peanut Brownie — Single Piece ($7).'
+          );
+      }
+    }
+
+    caramelPeanutVariant.addEventListener('change', updateCaramelPeanutBrownieOption);
 
 
     /* Chocolate Brownie with Vanilla Soufflé:
