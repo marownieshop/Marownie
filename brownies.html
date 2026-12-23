@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -643,7 +644,7 @@
 
             <select class="variant-select" id="cranberry-brownie-variant">
               <option value="single">Single Piece — $6</option>
-              <option value="box">7 × 7 inch Box — $38</option>
+              <option value="box">7 × 7 inch Box — $39</option>
             </select>
 
             <div class="price" id="cranberry-brownie-price" aria-live="polite">$6</div>
@@ -689,7 +690,7 @@
 
             <select class="variant-select" id="brownie-cookies-variant">
               <option value="single">Single Piece — $6</option>
-              <option value="box">7 × 7 inch Box — $43</option>
+              <option value="box">7 × 7 inch Box — $39</option>
             </select>
 
             <div class="price" id="brownie-cookies-price" aria-live="polite">$6</div>
@@ -1040,11 +1041,11 @@
       cranberryGallery.dataset.currentIndex = '0';
 
       if (isBox) {
-        cranberryPrice.textContent = '$38';
+        cranberryPrice.textContent = '$39';
 
         cranberryAddButton.dataset.productId = 'cranberry-brownie-box-7x7';
         cranberryAddButton.dataset.productName = 'Cranberry Brownie — 7 × 7 inch Box';
-        cranberryAddButton.dataset.productPrice = '38';
+        cranberryAddButton.dataset.productPrice = '39';
         cranberryAddButton.dataset.productImage = 'cranberry-brownie-large.jpg';
         cranberryAddButton.dataset.productUnit = '7 × 7 inch Box';
 
@@ -1126,11 +1127,11 @@
       brownieCookiesGallery.dataset.currentIndex = '0';
 
       if (isBox) {
-        brownieCookiesPrice.textContent = '$43';
+        brownieCookiesPrice.textContent = '$39';
 
         brownieCookiesAddButton.dataset.productId = 'brownie-cookies-box-7x7';
         brownieCookiesAddButton.dataset.productName = 'Brownie Cookies — 7 × 7 inch Box';
-        brownieCookiesAddButton.dataset.productPrice = '43';
+        brownieCookiesAddButton.dataset.productPrice = '39';
         brownieCookiesAddButton.dataset.productImage = 'brownie-cookies-large.jpg';
         brownieCookiesAddButton.dataset.productUnit = '7 × 7 inch Box';
 
@@ -1289,8 +1290,6 @@
         ? vanillaSoufflePhotos.box
         : vanillaSoufflePhotos.single;
 
-      /* Change both gallery photos */
-
       vanillaSouffleGalleryImages.forEach((image, index) => {
         image.src = selectedPhotos[index].src;
         image.alt = selectedPhotos[index].alt;
@@ -1298,12 +1297,8 @@
         image.classList.remove('is-active');
       });
 
-      /* Return gallery to the first photo */
-
       vanillaSouffleGallery.classList.remove('is-tapped');
       vanillaSouffleGallery.dataset.currentIndex = '0';
-
-      /* Update price, cart and WhatsApp */
 
       if (isBox) {
         vanillaSoufflePrice.textContent = '$47';
