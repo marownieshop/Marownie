@@ -385,30 +385,47 @@
       border-color: var(--pink);
     }
 
+    /* Pickup / Delivery layout */
+
+    .fulfillment-field {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px 16px;
+    }
+
+    .fulfillment-field .field-label {
+      flex: 1 1 260px;
+      margin: 0;
+    }
+
     .fulfillment-options {
       display: flex;
       align-items: center;
-      gap: 12px;
-      margin: 10px 0 20px;
-      flex-wrap: nowrap;
-      width: 100%;
+      justify-content: flex-start;
+      gap: 8px;
+      margin: 0;
+      flex: 0 1 auto;
+      width: auto;
       min-width: 0;
+      flex-wrap: wrap;
     }
 
     .fulfillment-options label {
-      display: flex;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      flex: 0 1 145px;
-      min-height: 44px;
-      padding: 8px 14px;
+      gap: 7px;
+      flex: 0 0 auto;
+      min-height: 38px;
+      padding: 6px 12px;
       border: 1px solid var(--line);
       background: var(--paper);
       color: var(--ink);
-      font-size: 14px;
+      font-size: 13px;
       white-space: nowrap;
       cursor: pointer;
+      width: auto;
       min-width: 0;
     }
 
@@ -532,29 +549,6 @@
         width: 100%;
         min-width: 0;
         padding: 18px;
-      }
-
-      .fulfillment-options {
-        display: flex;
-        flex-direction: column;
-        align-items: stretch;
-        gap: 10px;
-        flex-wrap: wrap;
-        width: 100%;
-        min-width: 0;
-      }
-
-      .fulfillment-options label {
-        flex: 1 1 auto;
-        width: 100%;
-        max-width: 100%;
-        min-width: 0;
-        justify-content: flex-start;
-        white-space: normal;
-      }
-
-      .fulfillment-options input {
-        flex: 0 0 auto;
       }
 
       .form-field,
@@ -692,7 +686,7 @@
             >
           </div>
 
-          <div class="form-field">
+          <div class="form-field fulfillment-field">
             <span class="field-label">How would you like to receive your order? *</span>
 
             <div class="fulfillment-options">
