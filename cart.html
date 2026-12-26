@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -402,32 +403,56 @@
       display: flex;
       flex-direction: column;
       align-items: flex-start;
-      gap: 7px;
+      gap: 2px;
       margin: 0;
-      width: 100%;
+      width: fit-content;
     }
 
     .fulfillment-options label {
-      display: inline-flex;
+      display: flex;
+      flex-direction: row;
       align-items: center;
-      justify-content: flex-start;
-      gap: 7px;
-      width: fit-content;
-      max-width: 100%;
-      min-height: 34px;
-      padding: 5px 10px;
-      border: 1px solid var(--line);
-      background: var(--paper);
+      justify-content: space-between;
+      gap: 14px;
+      width: 115px;
+      min-height: 28px;
+      padding: 2px 0;
+      border: none;
+      background: transparent;
       color: var(--ink);
-      font-size: 12px;
+      font-size: 13px;
       white-space: nowrap;
       cursor: pointer;
     }
 
-    .fulfillment-options input {
-      accent-color: var(--burgundy);
+    .fulfillment-options input[type="radio"] {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 16px;
+      height: 16px;
+      min-width: 16px;
       margin: 0;
-      flex: 0 0 auto;
+      padding: 0;
+      border: 1px solid var(--burgundy);
+      border-radius: 50%;
+      background: transparent;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .fulfillment-options input[type="radio"]:checked {
+      border-color: var(--burgundy);
+    }
+
+    .fulfillment-options input[type="radio"]:checked::after {
+      content: "";
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      top: 3px;
+      left: 3px;
+      border-radius: 50%;
+      background: var(--burgundy);
     }
 
     .delivery-fields { display: none; }
@@ -685,24 +710,28 @@
             <span class="field-label">How would you like to receive your order? *</span>
 
             <div class="fulfillment-options">
-              <label>
+
+              <label for="fulfillment-pickup">
+                Pickup
                 <input
                   type="radio"
+                  id="fulfillment-pickup"
                   name="fulfillment"
                   value="Pickup"
                   checked
                 >
-                Pickup
               </label>
 
-              <label>
+              <label for="fulfillment-delivery">
+                Delivery
                 <input
                   type="radio"
+                  id="fulfillment-delivery"
                   name="fulfillment"
                   value="Delivery"
                 >
-                Delivery
               </label>
+
             </div>
           </div>
 
