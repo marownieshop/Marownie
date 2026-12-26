@@ -25,7 +25,10 @@
 
   function updateCartCount() {
     const items = getItems();
-    const count = items.reduce((sum, item) => sum + item.quantity, 0);
+    const count = items.reduce(
+      (sum, item) => sum + (Number(item.quantity) || 0),
+      0
+    );
 
     document.querySelectorAll("[data-cart-count]").forEach(element => {
       element.textContent = count;
@@ -52,6 +55,10 @@
 
       if (product.productUrl) {
         existing.productUrl = product.productUrl;
+      }
+
+      if (product.image) {
+        existing.image = product.image;
       }
     } else {
       items.push({
@@ -249,7 +256,9 @@
       });
 
     backdrop.addEventListener("click", event => {
-      if (event.target === backdrop) closePrompt();
+      if (event.target === backdrop) {
+        closePrompt();
+      }
     });
 
     document.addEventListener("keydown", event => {
@@ -282,7 +291,9 @@
       // Use data-product-url when provided.
       productUrl:
         button.dataset.productUrl ||
-        window.location.pathname
+        window.location.pathname +
+        window.location.search +
+        window.location.hash
     });
 
     if (!added) return;
