@@ -163,6 +163,29 @@
       overflow-wrap: anywhere;
     }
 
+    /* PRODUCT PAGE LINKS */
+
+    .item-product-link {
+      display: block;
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .item-product-link:hover {
+      color: var(--pink);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .item-image-link {
+      width: 100%;
+      height: 100%;
+    }
+
+    .item-image-link .item-image {
+      display: block;
+    }
+
     .item-unit {
       margin: 0 0 8px;
       color: var(--muted);
@@ -895,6 +918,32 @@
         });
       }
 
+      /* GET PRODUCT PAGE URL */
+
+      function getProductUrl(item) {
+        if (!item.productUrl) return "";
+
+        try {
+          const url = new URL(
+            item.productUrl,
+            window.location.origin
+          );
+
+          if (url.origin !== window.location.origin) {
+            return "";
+          }
+
+          if (url.pathname.endsWith("/cart.html")) {
+            return "";
+          }
+
+          return url.pathname + url.search + url.hash;
+
+        } catch {
+          return "";
+        }
+      }
+
       function setStatus(element, message, type) {
         element.textContent = message;
         element.className = "form-status" + (type ? " " + type : "");
@@ -978,32 +1027,74 @@
           const price = Number(item.price) || 0;
           const lineTotal = price * quantity;
 
+          const productUrl = getProductUrl(item);
+
           const image = item.image
-            ? `<img class="item-image" src="${escapeHTML(item.image)}" alt="${escapeHTML(item.name)}" onerror="this.style.display='none'">`
+            ? `<img
+                 class="item-image"
+                 src="${escapeHTML(item.image)}"
+                 alt="${escapeHTML(item.name)}"
+                 onerror="this.style.display='none'"
+               >`
             : "";
+
+          const imageContent = productUrl
+            ? `<a
+                 class="item-product-link item-image-link"
+                 href="${escapeHTML(productUrl)}"
+                 aria-label="View ${escapeHTML(item.name)}"
+               >${image}</a>`
+            : image;
+
+          const productName = productUrl
+            ? `<a
+                 class="item-product-link"
+                 href="${escapeHTML(productUrl)}"
+               >${escapeHTML(item.name)}</a>`
+            : escapeHTML(item.name);
 
           const card = document.createElement("article");
           card.className = "cart-item";
 
           card.innerHTML = `
             <div class="item-image-wrap">
-              ${image}
+              ${imageContent}
             </div>
 
             <div class="item-details">
-              <h3 class="item-name">${escapeHTML(item.name)}</h3>
-              ${item.unit ? `<p class="item-unit">${escapeHTML(item.unit)}</p>` : ""}
-              <div class="item-price">${cart.formatPrice(price)} each</div>
+              <h3 class="item-name">${productName}</h3>
+
+              ${item.unit
+                ? `<p class="item-unit">${escapeHTML(item.unit)}</p>`
+                : ""
+              }
+
+              <div class="item-price">
+                ${cart.formatPrice(price)} each
+              </div>
 
               <div class="quantity-controls">
-                <button type="button" data-action="decrease" data-id="${escapeHTML(item.id)}" aria-label="Decrease quantity">−</button>
+                <button
+                  type="button"
+                  data-action="decrease"
+                  data-id="${escapeHTML(item.id)}"
+                  aria-label="Decrease quantity"
+                >−</button>
+
                 <span class="quantity-value">${quantity}</span>
-                <button type="button" data-action="increase" data-id="${escapeHTML(item.id)}" aria-label="Increase quantity">+</button>
+
+                <button
+                  type="button"
+                  data-action="increase"
+                  data-id="${escapeHTML(item.id)}"
+                  aria-label="Increase quantity"
+                >+</button>
               </div>
             </div>
 
             <div class="item-total">
               ${cart.formatPrice(lineTotal)}
+
               <button
                 type="button"
                 class="remove-button"
