@@ -1,3 +1,4 @@
+
 /* MAROWNIE SHOPPING CART */
 
 (() => {
@@ -48,6 +49,10 @@
 
     if (existing) {
       existing.quantity += 1;
+
+      if (product.productUrl) {
+        existing.productUrl = product.productUrl;
+      }
     } else {
       items.push({
         id: product.id,
@@ -55,6 +60,7 @@
         price: product.price,
         image: product.image || "",
         unit: product.unit || "",
+        productUrl: product.productUrl || "",
         quantity: 1
       });
     }
@@ -106,6 +112,7 @@
     if (addToCartDialog) return addToCartDialog;
 
     const style = document.createElement("style");
+
     style.textContent = `
       .marownie-cart-prompt-backdrop {
         position: fixed;
@@ -193,11 +200,13 @@
         }
       }
     `;
+
     document.head.appendChild(style);
 
     const backdrop = document.createElement("div");
     backdrop.className = "marownie-cart-prompt-backdrop";
     backdrop.hidden = true;
+
     backdrop.innerHTML = `
       <section
         class="marownie-cart-prompt"
@@ -207,13 +216,17 @@
         aria-describedby="marownie-cart-prompt-description"
       >
         <h2 id="marownie-cart-prompt-title">Added to Cart!</h2>
+
         <p id="marownie-cart-prompt-description">
           Your item has been added to your shopping cart.
         </p>
+
         <div class="marownie-cart-prompt-actions">
-          <button type="button" class="secondary" data-cart-prompt-continue>
+          <button type="button" class="secondary"
+            data-cart-prompt-continue>
             CONTINUE SHOPPING
           </button>
+
           <button type="button" data-cart-prompt-open>
             GO TO CART
           </button>
@@ -263,16 +276,25 @@
       name: button.dataset.productName,
       price: Number(button.dataset.productPrice),
       image: button.dataset.productImage,
-      unit: button.dataset.productUnit
+      unit: button.dataset.productUnit,
+
+      // Save the product page address.
+      // Use data-product-url when provided.
+      productUrl:
+        button.dataset.productUrl ||
+        window.location.pathname
     });
 
     if (!added) return;
 
-    const originalText = button.dataset.originalCartText || button.textContent;
+    const originalText =
+      button.dataset.originalCartText || button.textContent;
+
     button.dataset.originalCartText = originalText;
     button.textContent = "ADDED TO CART";
 
     const previousTimer = buttonResetTimers.get(button);
+
     if (previousTimer) {
       window.clearTimeout(previousTimer);
     }
@@ -300,4 +322,5 @@
 
   document.addEventListener("DOMContentLoaded", updateCartCount);
   updateCartCount();
+
 })();
